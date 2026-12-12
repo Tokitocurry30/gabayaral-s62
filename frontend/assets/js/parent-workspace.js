@@ -18,7 +18,9 @@
     function panel(title) {
         const section = node(main,"section");
         section.className = "parent-panel";
-        node(section,"h2",title);
+        const header = page === "dashboard" ? node(section, "header") : section;
+        if (header !== section) header.className = "parent-panel-header";
+        node(header,"h2",title);
         return section;
     }
     function list(title, records, display) {
@@ -101,6 +103,8 @@
     }
     async function render() {
         main.replaceChildren();
+        const summary = document.querySelector("#guardianSummary");
+        if (summary) summary.replaceChildren();
         const childUrl=selected && family+"children/"+selected.guardian_link_id+"/";
         if (page==="settings") return settings();
         if (page==="connections") {
@@ -114,10 +118,32 @@
             return;
         }
         if (page==="notifications" || page==="dashboard") {
-            inbox(await GabayAPI.notificationDirectory(family+"notifications/", schoolId),page==="notifications");
+            const notifications = await GabayAPI.notificationDirectory(family+"notifications/", schoolId);
+            inbox(notifications,page==="notifications");
+            if (summary) {
+                const bulletins = await api(family+"bulletins/");
+                notices(bulletins);
+                const stats = [
+                    ["Linked children", children.length, "people", "blue"],
+                    ["Unread notifications", notifications.unread_count, "bell", "amber"],
+                    ["School announcements", bulletins.announcements.length, "megaphone", "teal"]
+                ];
+                for (const [label, count, symbol, color] of stats) {
+                    const card = node(summary, "article");
+                    card.className = "parent-stat-card";
+                    const top = node(card, "div");
+                    top.className = "parent-stat-top";
+                    const icon = node(top, "span");
+                    icon.className = "parent-stat-icon " + color;
+                    icon.setAttribute("aria-hidden", "true");
+                    node(icon, "i").className = "bi bi-" + symbol;
+                    node(top, "span", label).className = "parent-stat-label";
+                    node(card, "strong", count).className = "parent-stat-number";
+                }
+            }
             if (page==="notifications") { notices(await api(family+"bulletins/")); return; }
         }
-        if (page==="announcements" || page==="dashboard") notices(await api(family+"bulletins/"));
+        if (page==="announcements") notices(await api(family+"bulletins/"));
         if (page==="dashboard" || page==="children") showChildren();
         if (!selected) {node(main,"p","Academic records become available after the school verifies a connection.");return;}
         if (page==="children" || page==="child-progress") {
@@ -178,6 +204,7 @@
             const label=node(document.querySelector("#childrenSelector"),"label","Child ");
             const select=node(label,"select");
             children.forEach(c=>select.add(new Option(name(c)+" · "+c.grade_level+" · "+c.section,c.guardian_link_id)));
+            if (page === "dashboard") select.className = "form-select";
             select.value=selected.guardian_link_id;
             select.onchange=()=>{const params=new URLSearchParams(location.search);params.set("child",select.value);location.search=params;};
         }

@@ -21,7 +21,9 @@
     function panel(title) {
         const el = element("section", null, workspace);
         el.className = "student-panel";
-        element("h2", title, el);
+        const header = page === "dashboard" ? element("header", null, el) : el;
+        if (header !== el) header.className = "student-panel-header";
+        element("h2", title, header);
         return el;
     }
     function card(parent, title, fields = {}) {
@@ -216,7 +218,14 @@
             for (const [label,count] of [["Subjects",d.statistics.total_subjects],["Pending activities",d.statistics.pending_activities],["Overdue",d.statistics.overdue_activities],["Available quizzes",d.total_available_quizzes],["Upcoming quizzes",d.total_upcoming_quizzes],["Unread notifications",d.unread_notification_count]]) {
                 const stat=element("article",null,summary);
                 stat.className="student-stat-card";
-                element("span",label,stat).className="student-stat-label";
+                const top = element("div", null, stat);
+                top.className = "student-stat-top";
+                const symbols = {"Subjects":"book","Pending activities":"clock","Overdue":"exclamation-circle","Available quizzes":"journal-check","Upcoming quizzes":"calendar-event","Unread notifications":"bell"};
+                const icon = element("span", null, top);
+                icon.className = "student-stat-icon blue";
+                icon.setAttribute("aria-hidden","true");
+                element("i", null, icon).className = "bi bi-" + symbols[label];
+                element("span",label,top).className="student-stat-label";
                 element("strong",count,stat).className="student-stat-number";
             }
             subjects(d.subjects);
