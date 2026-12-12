@@ -1,0 +1,52 @@
+GabayAral S6.2 local integration candidate
+Relative to original uploaded files, excluding omitted private/development artifacts.
+SHA-256 hashes identify the delivered files.
+
+MODIFIED backend/.env.example
+  SHA256 8872ecd7d348c5071e517ce56690c7fea8623af859045366a7d269c687592d46
+MODIFIED backend/config/frontend_views.py
+  SHA256 e8d532da267a45645d75b1c1dbbb25fc4c9ad4d4952f3783625ab9006a20b80f
+ADDED backend/config/integration_middleware.py
+  SHA256 5600c477ea188abd036abb808398c56168b7a689bea2635ad065326b42274fa6
+MODIFIED backend/config/settings.py
+  SHA256 35fa73265f7aedfab80dbaf1e0e79e37a80c473b5957ff1fd50aff489cd8b638
+MODIFIED backend/docs/API_CONTRACT.md
+  SHA256 a9bc7bf6a4d1ad6569e1c0e6966e206665ffd346f7aa6a3e29c5e197a4d6f34c
+MODIFIED backend/docs/BACKEND_PROGRESS_LOG.md
+  SHA256 9c04a9bb31a23f0ece1c7b670741beab2d0c36dd19a7d8e274de881e06aadcb6
+ADDED backend/tests/test_s62_live_integration.py
+  SHA256 d801e02e5c34e61f6e1cd1722e4b4667842e58eca3b5b82e8adf44afc80dd177
+ADDED frontend/assets/css/live-integration.css
+  SHA256 593dd9a28e586a740baa0412ac5212658b16b969573fac28ea38c7158dbb5325
+MODIFIED frontend/assets/js/auth.js
+  SHA256 8c4aa06c4936b6dff414d20bbb347ba230ef7be4d98f12797dfc8375f9781110
+ADDED frontend/assets/js/live-api.js
+  SHA256 69a20c77d1254f9b2c50f3b20bf9c1f014b39eb845db5d8850b7a740bc0fb240
+ADDED frontend/assets/js/school-admin-live.js
+  SHA256 e3893ecd549d5b45d1f5c7400afbfd606b6f109012b73666c54c50728a0fa46f
+MODIFIED frontend/pages/auth/email-verification.html
+  SHA256 d8772b96ea3a3de08df359627ebeb4c02ae5b48ccd4a954d6e257ce7cbb875ee
+MODIFIED frontend/pages/auth/login.html
+  SHA256 68cb46ec07d19b9b07aa4f14649f3fee8779c2898750ff28ea8b64219ec9ff9b
+MODIFIED frontend/pages/auth/signup.html
+  SHA256 d4041d45faa4e0742f2a387558f361b6b89ce7b121ad0a72e479abe855408ec1
+MODIFIED frontend/pages/auth/verify-email.html
+  SHA256 affc5501b5d44401e5ef316bebf00fcb7c56da7c3f36b8da8f6d4c74de33e0ee
+MODIFIED frontend/pages/school-admin/activity-history.html
+  SHA256 8b851fbdf32a212e54cec5687026b6a843c82e9cb9f2f94f9402a8379d5d7b17
+MODIFIED frontend/pages/school-admin/dashboard.html
+  SHA256 e59f930c0cec589eb15e25094c8a02e1803f10863867338fbbfd3c0d30e2490c
+MODIFIED frontend/pages/school-admin/grade-levels.html
+  SHA256 ebc261500ae632381f07a145a46de618d36841ab22d3b69a42451816d527f890
+MODIFIED frontend/pages/school-admin/guardian-requests.html
+  SHA256 a596523e81fde4a633f412c3b2f7375104b7cbda496fa0c3e03bcc5198cb74c8
+MODIFIED frontend/pages/school-admin/sections.html
+  SHA256 a822b4557a4c5f398c706fb9366ff467c4f2d7d32f8d034491fa13e712d6ade6
+MODIFIED frontend/pages/school-admin/subject-library.html
+  SHA256 4db397a2fce98aa47a8349ef33f8dab02c0fe76d7868f4cdf1264205f9e47ba7
+MODIFIED frontend/pages/school-admin/subject-offerings.html
+  SHA256 4f858232802a15397a8d6e6b035835e4100fce4145691a61da6d6462f698077f
+MODIFIED frontend/pages/school-admin/teacher-invitations.html
+  SHA256 bc0b637318c92bfa391572694f3174759572872bf4cfee4002b493982fb4090a
+MODIFIED frontend/pages/school-admin/teachers.html
+  SHA256 b13ed213ecfe1b0f2ea664ea9924fe7342f15e5ea52eb519c0162475a1f5a803

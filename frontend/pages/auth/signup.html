@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Create your GabayAral account." name="description"/>
+<meta content="#16324F" name="theme-color"/>
+<title>Create Account | GabayAral</title>
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet"/>
+<!-- Global Styles -->
+<link href="../../assets/css/style.css" rel="stylesheet"/>
+<link href="../../assets/css/components.css" rel="stylesheet"/>
+<link href="../../assets/css/responsive.css" rel="stylesheet"/>
+<!-- Authentication Styles -->
+<link href="../../assets/css/auth.css" rel="stylesheet"/>
+<link href="/assets/css/live-integration.css" rel="stylesheet"/></head>
+<body>
+<div class="auth-page">
+<!-- HEADER -->
+<header class="auth-header">
+<a class="auth-brand" href="../../index.html">
+<span class="auth-brand-icon">
+<i class="bi bi-book-half"></i>
+</span>
+
+            GabayAral
+
+        </a>
+<div class="auth-header-link">
+
+            Already registered?
+
+            <a href="login.html">Sign In</a>
+</div>
+</header>
+<!-- SIGN UP CONTENT -->
+<main class="auth-main">
+<div class="signup-container">
+<section class="signup-card">
+<div class="auth-icon">
+<i class="bi bi-person-plus"></i>
+</div>
+<h1 class="auth-title">
+                    Create Your Account
+                </h1>
+<p class="auth-description">
+                    Join GabayAral and access the features
+                    available for your account.
+                </p>
+<div class="signup-progress">
+<div class="signup-progress-bar"></div>
+</div>
+<div aria-live="polite" class="ga-live-message" id="liveAuthMessage" role="status"></div><form id="signupForm" method="post" novalidate="">
+<!-- PERSONAL INFORMATION -->
+<h2 class="signup-section-title">
+                        Personal Information
+                    </h2>
+<div class="signup-form-group">
+<label class="form-label" for="firstName">First name</label>
+<input autocomplete="given-name" class="form-control" id="firstName" maxlength="150" name="first_name" placeholder="First name" required="" type="text"/>
+</div><div class="signup-form-group">
+<label class="form-label" for="lastName">Last name</label>
+<input autocomplete="family-name" class="form-control" id="lastName" maxlength="150" name="last_name" placeholder="Last name" required="" type="text"/>
+</div>
+<div class="signup-form-group">
+<label class="form-label" for="signupEmail">
+
+                            Email Address
+
+                        </label>
+<input autocomplete="email" class="form-control" id="signupEmail" maxlength="254" name="email" placeholder="Enter your email address" required="" type="email"/>
+</div>
+<!-- ACCOUNT PATHWAY -->
+
+
+<!-- STUDENT PATHWAY -->
+
+<!-- PARENT PATHWAY -->
+
+<!-- TEACHER PATHWAY -->
+
+<!-- SCHOOL ADMINISTRATOR PATHWAY -->
+
+<!-- PASSWORD -->
+
+
+
+<!-- TERMS -->
+<p class="text-secondary">Verify your email first, then choose a password. School and platform access requires separate authorization after sign-in.</p><div class="signup-terms">
+<input class="form-check-input" id="acceptTerms" name="accept_terms" required="" type="checkbox"/>
+<label for="acceptTerms">
+
+                            I acknowledge that my information
+                            will be processed according to the
+                            GabayAral Privacy Policy and Terms
+                            of Use.
+
+                        </label>
+</div>
+<!-- SUBMIT -->
+<button class="btn-ga btn-ga-primary signup-submit" disabled="disabled" type="submit">
+
+                        Create Account
+
+                        <i class="bi bi-arrow-right"></i>
+</button>
+</form>
+<p class="signup-bottom">
+
+                    Already have an account?
+
+                    <a href="login.html">
+                        Sign In
+                    </a>
+</p>
+<div class="auth-notice">
+<i class="bi bi-shield-check"></i>
+<span>
+                        Account creation and role authorization
+                        are separate processes. School and
+                        resource access will only be available
+                        after the required verification.
+                    </span>
+</div>
+
+</section>
+</div>
+</main>
+<!-- FOOTER -->
+<footer class="auth-footer">
+
+        © <span id="currentYear">2026</span>
+        GabayAral. All rights reserved.
+
+    </footer>
+</div>
+<!-- TOAST -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+<div aria-atomic="true" aria-live="polite" class="toast" id="authToast" role="status">
+<div class="toast-header">
+<i class="bi bi-info-circle text-primary me-2"></i>
+<strong class="me-auto">
+                GabayAral
+            </strong>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="toast" type="button">
+</button>
+</div>
+<div class="toast-body" id="authMessage">
+</div>
+</div>
+</div>
+<!-- BOOTSTRAP JAVASCRIPT -->
+
+<!-- AUTHENTICATION JAVASCRIPT -->
+
+<script defer="" src="/assets/js/live-api.js"></script><script defer="" src="/assets/js/auth.js"></script></body>
+</html>

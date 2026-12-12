@@ -1,0 +1,69 @@
+/* Additive styles for the existing GabayAral design system. */
+[hidden] { display: none !important; }
+.ga-live-toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem; padding:12px 20px; background:var(--white,#fff); border-bottom:1px solid #dce4eb; font-size:.86rem; }
+#gaLiveStatus { flex:1 1 220px; }
+.ga-live-message { margin:0 0 1rem; overflow-wrap:anywhere; }
+.ga-error { color:#a41924; font-weight:600; }
+.ga-workspace-choice { display:block; width:100%; margin:.5rem 0; text-align:left; }
+.ga-onboarding { margin:1rem 0; padding:1rem; border:1px solid #ccd7e2; border-radius:8px; }
+.ga-onboarding form { margin-top:.75rem; }
+.ga-onboarding select { margin-bottom:.75rem; }
+.ga-unavailable { opacity:.5; cursor:not-allowed; }
+.ga-live-actions { display:flex; gap:.4rem; flex-wrap:wrap; }
+.ga-live-actions button { font-size:.8rem; padding:.35rem .55rem; }
+.ga-reason-dialog { width:min(480px,calc(100% - 2rem)); border:0; border-radius:10px; padding:1.5rem; box-shadow:0 12px 40px #142d4650; }
+.ga-reason-dialog::backdrop { background:#152e48a6; }
+.ga-live-modal.modal:not([hidden]) { display:block; overflow:auto; background:#152e48a6; }
+.ga-live-modal .modal-dialog { max-width:600px; margin:2rem auto; }
+.ga-live-modal .modal-content { background:white; border-radius:10px; padding:0; }
+.ga-secret { overflow-wrap:anywhere; user-select:text; padding:.75rem; border:1px solid #cad7e2; }
+
+#teacherActivityFormModal .teacher-activity-method-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+}
+#teacherActivityFormModal .teacher-activity-method-options label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    cursor: pointer;
+}
+#teacherActivityFormModal .teacher-activity-method-options input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    min-height: 0;
+    flex: 0 0 16px;
+    padding: 0;
+    margin: 0;
+    accent-color: #0f766e;
+}
+
+@media (max-width: 600px) {
+    body:has(#teacherActivityFormModal, #teacherSubmissionDetailsModal) #teacherLiveStatus {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 8px;
+        padding: 4px 12px;
+    }
+
+    body:has(#teacherActivityFormModal, #teacherSubmissionDetailsModal) #teacherLiveStatus > span {
+        overflow-wrap: anywhere;
+    }
+
+    body:has(#teacherActivityFormModal, #teacherSubmissionDetailsModal) #teacherLiveStatus .ga-live-actions button {
+        min-height: 44px;
+        min-width: 44px;
+    }
+}
+
+#teacherSubmissionTableBody .teacher-submission-action:disabled,
+#teacherSubmissionDetailsModal .modal-footer button:disabled {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+    color: #475569;
+    box-shadow: none;
+    opacity: 1;
+    cursor: not-allowed;
+}

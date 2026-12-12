@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Manage school Grade-Level Spaces in GabayAral." name="description"/>
+<meta content="#16324F" name="theme-color"/>
+<title>School announcements | GabayAral</title>
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- GLOBAL DESIGN SYSTEM -->
+<link href="../../assets/css/style.css" rel="stylesheet"/>
+<link href="../../assets/css/components.css" rel="stylesheet"/>
+<link href="../../assets/css/responsive.css" rel="stylesheet"/>
+<!-- SHARED LAYOUT -->
+<link href="../../assets/css/layout.css" rel="stylesheet"/>
+<!-- SCHOOL ADMINISTRATOR -->
+<link href="../../assets/css/school-admin.css" rel="stylesheet"/>
+<meta content="s62-v1" name="gabayaral-live"/><link href="/assets/css/live-integration.css" rel="stylesheet"/></head>
+<body data-ga-page="announcements.html">
+<div class="app-shell">
+<!-- SIDEBAR -->
+<aside aria-label="School Administrator navigation" class="sidebar" id="sidebar">
+<div class="brand-block">
+<a class="brand" href="dashboard.html">
+<i class="bi bi-book-half"></i>
+<span>GabayAral</span>
+</a>
+<span class="role-pill">
+                School Administrator
+            </span>
+</div>
+<nav class="side-nav">
+<div class="nav-group">
+<p class="nav-heading">Overview</p>
+<a class="side-link" href="dashboard.html">
+<i class="bi bi-grid-1x2-fill"></i>
+<span>Dashboard</span>
+</a>
+</div>
+<div class="nav-group">
+<p class="nav-heading">School Management</p>
+<a href="school-profile.html" class="side-link">
+<i class="bi bi-building"></i>
+<span>School Profile</span>
+</a>
+<a href="school-setup.html" class="side-link">
+<i class="bi bi-sliders"></i>
+<span>School Setup</span>
+</a>
+<a class="side-link" href="grade-levels.html">
+<i class="bi bi-diagram-3"></i>
+<span>Grade-Level Spaces</span>
+</a>
+<a class="side-link" href="sections.html">
+<i class="bi bi-people"></i>
+<span>Sections</span>
+</a>
+<a class="side-link" href="subject-library.html">
+<i class="bi bi-book"></i>
+<span>Subject Library</span>
+</a>
+<a class="side-link" href="subject-offerings.html">
+<i class="bi bi-journal-bookmark"></i>
+<span>Subject Offerings</span>
+</a>
+<a href="copy-subjects.html" class="side-link">
+<i class="bi bi-copy"></i>
+<span>Copy Subjects</span>
+</a>
+</div>
+<div class="nav-group">
+<p class="nav-heading">Teacher Management</p>
+<a class="side-link" href="teachers.html">
+<i class="bi bi-person-workspace"></i>
+<span>Teacher Directory</span>
+</a>
+<a class="side-link" href="teacher-invitations.html">
+<i class="bi bi-envelope-paper"></i>
+<span>Teacher Invitations</span>
+</a>
+<a href="teacher-replacement.html" class="side-link">
+<i class="bi bi-arrow-left-right"></i>
+<span>Teacher Replacement</span>
+</a>
+</div>
+<div class="nav-group">
+<p class="nav-heading">Student Management</p>
+<a href="student-enrollments.html" class="side-link">
+<i class="bi bi-mortarboard"></i>
+<span>Student Enrollments</span>
+</a>
+<a href="student-codes.html" class="side-link">
+<i class="bi bi-upc-scan"></i>
+<span>Student Subject Codes</span>
+</a>
+<a href="parent-codes.html" class="side-link">
+<i class="bi bi-qr-code"></i>
+<span>Parent Section Codes</span>
+</a>
+</div>
+<div class="nav-group">
+<p class="nav-heading">Guardian Management</p>
+<a class="side-link" href="guardian-requests.html">
+<i class="bi bi-person-check"></i>
+<span>Referred Guardian Requests</span>
+</a>
+</div>
+<div class="nav-group">
+<p class="nav-heading">Communication</p>
+<a href="announcements.html" aria-current="page" class="side-link active">
+<i class="bi bi-megaphone"></i>
+<span>School Announcements</span>
+</a>
+</div>
+<div class="nav-group">
+<p class="nav-heading">Records &amp; Workspace</p>
+<a href="archives.html" class="side-link">
+<i class="bi bi-archive"></i>
+<span>Archive &amp; Restoration</span>
+</a>
+<a href="deactivation-request.html" class="side-link">
+<i class="bi bi-building-x"></i>
+<span>Workspace Deactivation</span>
+</a>
+<a class="side-link" href="activity-history.html">
+<i class="bi bi-clock-history"></i>
+<span>Activity History</span>
+</a>
+</div>
+<div class="nav-group">
+<p class="nav-heading">Account</p>
+<a class="side-link" href="activity-history.html">
+<i class="bi bi-bell"></i>
+<span>Notifications</span>
+</a>
+<a href="easy-access.html" class="side-link">
+<i class="bi bi-universal-access"></i>
+<span>EasyAccess</span>
+</a>
+<a href="dashboard.html" class="side-link">
+<i class="bi bi-box-arrow-right"></i>
+<span>Return to Homepage</span>
+</a>
+</div>
+</nav>
+<div class="sidebar-footer">
+<span class="footer-dot"></span>
+            School Workspace
+        </div>
+</aside>
+<!-- MOBILE BACKDROP -->
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+<!-- MAIN AREA -->
+<main class="main-area">
+<!-- TOPBAR -->
+<header class="topbar">
+<button aria-expanded="false" aria-label="Open navigation" class="icon-button-ga mobile-menu" id="menuToggle" type="button">
+<i class="bi bi-list"></i>
+</button>
+<div class="breadcrumbs">
+<i class="bi bi-house-door-fill"></i>
+<span>School Administration</span>
+<span>/</span>
+<strong>School announcements</strong>
+</div>
+<a href="/pages/auth/login.html">Switch workspace</a>
+</header>
+<section class="main-content">
+<div class="page-heading"><h1>School announcements</h1></div>
+<section class="panel-card">
+<h2>Publish to students</h2>
+<p>All active students in this school can read the announcement, including students without a subject offering.</p>
+<form id="schoolAnnouncementForm">
+<label for="schoolAnnouncementTitle">Title</label>
+<input class="form-control" id="schoolAnnouncementTitle" name="title" maxlength="200" required>
+<label for="schoolAnnouncementContent">Announcement</label>
+<textarea class="form-control" id="schoolAnnouncementContent" name="content" maxlength="10000" rows="5" required></textarea>
+<label><input type="checkbox" name="includeGuardians"> Also publish to guardians in this school</label>
+<button class="btn-ga btn-ga-primary" type="submit" disabled>Publish announcement</button>
+</form><p role="status" id="schoolAnnouncementMessage">Loading school announcements…</p>
+</section>
+<section class="panel-card"><h2>Published announcements</h2><div id="bulletins"></div></section>
+</section></main></div></body></html>

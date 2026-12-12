@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Confirm your GabayAral email verification." name="description"/>
+<meta content="#16324F" name="theme-color"/>
+<title>Email Verification Result | GabayAral</title>
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet"/>
+<!-- Global Styles -->
+<link href="../../assets/css/style.css" rel="stylesheet"/>
+<link href="../../assets/css/components.css" rel="stylesheet"/>
+<link href="../../assets/css/responsive.css" rel="stylesheet"/>
+<!-- Authentication Styles -->
+<link href="../../assets/css/auth.css" rel="stylesheet"/>
+<link href="/assets/css/live-integration.css" rel="stylesheet"/></head>
+<body>
+<div class="auth-page">
+<!-- HEADER -->
+<header class="auth-header">
+<a class="auth-brand" href="../../index.html">
+<span class="auth-brand-icon">
+<i class="bi bi-book-half"></i>
+</span>
+
+            GabayAral
+
+        </a>
+</header>
+<!-- MAIN CONTENT -->
+<main class="auth-main">
+<div class="verification-container">
+<section class="verification-card">
+<div class="verification-icon" id="verificationResultIcon">
+<i class="bi bi-envelope-check"></i>
+</div>
+<h1 class="verification-title" id="verificationResultTitle">Verify email and set your password</h1>
+<p class="verification-description" id="verificationResultDescription">Enter the one-time token from your verification email.</p>
+<div aria-live="polite" class="verification-status-message" id="verificationResult" role="status">Choose a password of at least 12 characters. The backend enforces the account password policy.</div>
+<form id="liveVerifyForm" method="post"><div class="mb-3"><label for="verifyToken">Verification token</label><input autocomplete="one-time-code" class="form-control" id="verifyToken" maxlength="200" required=""/></div><div class="mb-3"><label for="verifyPassword">Password</label><input autocomplete="new-password" class="form-control" id="verifyPassword" maxlength="1024" minlength="12" required="" type="password"/></div><div class="mb-3"><label for="verifyConfirm">Confirm password</label><input autocomplete="new-password" class="form-control" id="verifyConfirm" maxlength="1024" minlength="12" required="" type="password"/></div><button class="btn-ga btn-ga-primary" disabled="" type="submit">Verify and activate account</button></form><div class="verification-actions">
+<a class="btn-ga btn-ga-primary" href="login.html" id="verificationLoginLink">
+
+                        Return to Sign In
+
+                    </a>
+</div>
+
+</section>
+</div>
+</main>
+<!-- FOOTER -->
+<footer class="auth-footer">
+
+        © <span id="currentYear">2026</span>
+        GabayAral. All rights reserved.
+
+    </footer>
+</div>
+<!-- BOOTSTRAP JAVASCRIPT -->
+
+<!-- AUTHENTICATION JAVASCRIPT -->
+
+<script defer="" src="/assets/js/live-api.js"></script><script defer="" src="/assets/js/auth.js"></script></body>
+</html>

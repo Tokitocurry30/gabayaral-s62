@@ -1,0 +1,435 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Manage school Grade-Level Spaces in GabayAral." name="description"/>
+<meta content="#16324F" name="theme-color"/>
+<title>Grade-Level Spaces | GabayAral</title>
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- GLOBAL DESIGN SYSTEM -->
+<link href="../../assets/css/style.css" rel="stylesheet"/>
+<link href="../../assets/css/components.css" rel="stylesheet"/>
+<link href="../../assets/css/responsive.css" rel="stylesheet"/>
+<!-- SHARED LAYOUT -->
+<link href="../../assets/css/layout.css" rel="stylesheet"/>
+<!-- SCHOOL ADMINISTRATOR -->
+<link href="../../assets/css/school-admin.css" rel="stylesheet"/>
+<meta content="s62-v1" name="gabayaral-live"/><link href="/assets/css/live-integration.css" rel="stylesheet"/></head>
+<body data-ga-page="grade-levels.html">
+<div class="app-shell">
+<!-- SIDEBAR -->
+<aside aria-label="School Administrator navigation" class="sidebar" id="sidebar">
+<div class="brand-block">
+<a class="brand" href="dashboard.html">
+<i class="bi bi-book-half"></i>
+<span>GabayAral</span>
+</a>
+<span class="role-pill">
+                School Administrator
+            </span>
+</div>
+<nav class="side-nav">
+<div class="nav-group">
+<p class="nav-heading">Overview</p>
+<a class="side-link" href="dashboard.html">
+<i class="bi bi-grid-1x2-fill"></i>
+<span>Dashboard</span>
+</a>
+</div>
+<div class="nav-group">
+<p class="nav-heading">School Management</p>
+<a href="school-profile.html" class="side-link">
+<i class="bi bi-building"></i>
+<span>School Profile</span>
+</a>
+<a href="school-setup.html" class="side-link">
+<i class="bi bi-sliders"></i>
+<span>School Setup</span>
+</a>
+<a aria-current="page" class="side-link active" href="grade-levels.html">
+<i class="bi bi-diagram-3"></i>
+<span>Grade-Level Spaces</span>
+</a>
+<a class="side-link" href="sections.html">
+<i class="bi bi-people"></i>
+<span>Sections</span>
+</a>
+<a class="side-link" href="subject-library.html">
+<i class="bi bi-book"></i>
+<span>Subject Library</span>
+</a>
+<a class="side-link" href="subject-offerings.html">
+<i class="bi bi-journal-bookmark"></i>
+<span>Subject Offerings</span>
+</a>
+<a href="copy-subjects.html" class="side-link">
+<i class="bi bi-copy"></i>
+<span>Copy Subjects</span>
+</a>
+</div>
+<div class="nav-group">
+<p class="nav-heading">Teacher Management</p>
+<a class="side-link" href="teachers.html">
+<i class="bi bi-person-workspace"></i>
+<span>Teacher Directory</span>
+</a>
+<a class="side-link" href="teacher-invitations.html">
+<i class="bi bi-envelope-paper"></i>
+<span>Teacher Invitations</span>
+</a>
+<a href="teacher-replacement.html" class="side-link">
+<i class="bi bi-arrow-left-right"></i>
+<span>Teacher Replacement</span>
+</a>
+</div>
+<div class="nav-group">
+<p class="nav-heading">Student Management</p>
+<a href="student-enrollments.html" class="side-link">
+<i class="bi bi-mortarboard"></i>
+<span>Student Enrollments</span>
+</a>
+<a href="student-codes.html" class="side-link">
+<i class="bi bi-upc-scan"></i>
+<span>Student Subject Codes</span>
+</a>
+<a href="parent-codes.html" class="side-link">
+<i class="bi bi-qr-code"></i>
+<span>Parent Section Codes</span>
+</a>
+</div>
+<div class="nav-group">
+<p class="nav-heading">Guardian Management</p>
+<a class="side-link" href="guardian-requests.html">
+<i class="bi bi-person-check"></i>
+<span>Referred Guardian Requests</span>
+</a>
+</div>
+<div class="nav-group">
+<p class="nav-heading">Communication</p>
+<a href="announcements.html" class="side-link">
+<i class="bi bi-megaphone"></i>
+<span>School Announcements</span>
+</a>
+</div>
+<div class="nav-group">
+<p class="nav-heading">Records &amp; Workspace</p>
+<a href="archives.html" class="side-link">
+<i class="bi bi-archive"></i>
+<span>Archive &amp; Restoration</span>
+</a>
+<a href="deactivation-request.html" class="side-link">
+<i class="bi bi-building-x"></i>
+<span>Workspace Deactivation</span>
+</a>
+<a class="side-link" href="activity-history.html">
+<i class="bi bi-clock-history"></i>
+<span>Activity History</span>
+</a>
+</div>
+<div class="nav-group">
+<p class="nav-heading">Account</p>
+<a class="side-link" href="activity-history.html">
+<i class="bi bi-bell"></i>
+<span>Notifications</span>
+</a>
+<a href="easy-access.html" class="side-link">
+<i class="bi bi-universal-access"></i>
+<span>EasyAccess</span>
+</a>
+<a href="dashboard.html" class="side-link">
+<i class="bi bi-box-arrow-right"></i>
+<span>Return to Homepage</span>
+</a>
+</div>
+</nav>
+<div class="sidebar-footer">
+<span class="footer-dot"></span>
+            School Workspace
+        </div>
+</aside>
+<!-- MOBILE BACKDROP -->
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+<!-- MAIN AREA -->
+<main class="main-area">
+<!-- TOPBAR -->
+<header class="topbar">
+<button aria-expanded="false" aria-label="Open navigation" class="icon-button-ga mobile-menu" id="menuToggle" type="button">
+<i class="bi bi-list"></i>
+</button>
+<div class="breadcrumbs">
+<i class="bi bi-house-door-fill"></i>
+<span>School Administration</span>
+<span>/</span>
+<strong>Grade-Level Spaces</strong>
+</div>
+<div class="topbar-tools">
+<div class="school-selector-wrapper" id="schoolSelectorWrapper">
+<button aria-controls="schoolSelectMenu" aria-expanded="false" aria-label="Select school workspace" class="school-select" id="schoolSelectButton" type="button">
+<span class="school-select-current">
+<i class="bi bi-bank me-1"></i>
+<span id="schoolSelectCurrentName">Loading school...</span>
+</span>
+<i class="bi bi-chevron-down school-select-chevron"></i>
+</button>
+<div aria-label="Available school workspaces" class="school-select-menu" hidden="" id="schoolSelectMenu" role="menu">
+<div class="school-select-menu-header">
+<strong>School Workspaces</strong>
+<span>Select an available workspace</span>
+</div>
+<div class="school-select-menu-footer">Only authorized School Administrator workspaces are listed.</div>
+</div>
+</div>
+<label class="search-box">
+<i class="bi bi-search"></i>
+<input aria-label="Search page" placeholder="Search page..." type="search"/>
+</label>
+<a aria-label="Open activity history and notifications" class="icon-button-ga" href="activity-history.html" title="Notifications">
+<i class="bi bi-bell"></i>
+</a>
+<div class="admin-profile-wrapper" id="adminProfileWrapper">
+<button aria-controls="adminProfileMenu" aria-expanded="false" aria-label="Administrator account menu" class="profile-button" id="adminProfileButton" type="button">
+<span class="avatar">
+<i class="bi bi-person-fill"></i>
+</span>
+<span>Administrator</span>
+<i class="bi bi-chevron-down admin-profile-chevron"></i>
+</button>
+<div aria-label="Administrator account options" class="admin-profile-menu" hidden="" id="adminProfileMenu">
+<div class="admin-profile-menu-header">
+<span class="admin-profile-menu-avatar">
+<i class="bi bi-person-fill"></i>
+</span>
+<div>
+<strong>Administrator</strong>
+<small>School Administrator</small>
+</div>
+</div>
+<div class="admin-profile-menu-divider"></div>
+<a href="easy-access.html" class="admin-profile-menu-item">
+<i class="bi bi-person-gear"></i>
+<span>Profile Settings</span>
+</a>
+<a href="easy-access.html" class="admin-profile-menu-item">
+<i class="bi bi-universal-access"></i>
+<span>EasyAccess</span>
+</a>
+<button class="admin-profile-menu-item" disabled="disabled" id="adminAccountSecurityButton" type="button">
+<i class="bi bi-shield-lock"></i>
+<span>Account Security</span>
+<small>Coming soon</small>
+</button>
+<div class="admin-profile-menu-divider"></div>
+<button class="admin-profile-menu-item danger" id="adminSignOutButton" type="button">
+<i class="bi bi-box-arrow-right"></i>
+<span>Sign Out</span>
+</button>
+</div>
+</div>
+</div>
+</header>
+<!-- PAGE CONTENT -->
+<div class="ga-live-toolbar"><span aria-live="polite" id="gaLiveStatus" role="status">Loading authorized workspace...</span> <a href="/pages/auth/login.html">Switch role / workspace</a> <button class="btn-ga btn-ga-outline" id="gaRefresh" type="button">Refresh</button> <button class="btn-ga btn-ga-outline" id="gaSignOut" type="button">Sign out</button></div><section aria-busy="true" class="main-content" hidden="" inert="">
+<!-- PAGE HEADING -->
+<div class="page-heading">
+<div>
+<h1>Grade-Level Space Management</h1>
+<p>
+                        Create, organize, edit, archive and
+                        restore your school's Grade-Level Spaces.
+                    </p>
+</div>
+<div class="heading-actions">
+<a class="btn-ga btn-ga-outline" href="dashboard.html">
+<i class="bi bi-arrow-left"></i>
+
+                        Dashboard
+
+                    </a>
+<button class="btn-ga btn-ga-primary" id="createGradeLevelButton" type="button">
+<i class="bi bi-plus-lg"></i>
+
+                        Add Grade-Level Space
+
+                    </button>
+</div>
+</div>
+<!-- SUMMARY CARDS -->
+<div class="sa-grade-summary">
+<div class="sa-grade-summary-card">
+<span>All Grade-Level Spaces</span>
+<strong id="gradeTotalCount">--</strong>
+</div>
+<div class="sa-grade-summary-card">
+<span>Active</span>
+<strong id="gradeActiveCount">--</strong>
+</div>
+<div class="sa-grade-summary-card">
+<span>Archived</span>
+<strong id="gradeArchivedCount">--</strong>
+</div>
+<div class="sa-grade-summary-card">
+<span>School Workspace</span>
+<strong style="font-size:14px;">
+                        Active
+                    </strong>
+</div>
+</div>
+<!-- FEEDBACK -->
+<div aria-live="polite" class="sa-grade-message" id="gradeLevelMessage" role="status">
+</div>
+<!-- TOOLBAR -->
+<div class="sa-grade-toolbar">
+<div class="sa-grade-filters">
+<div class="input-group sa-grade-search">
+<span class="input-group-text bg-white">
+<i class="bi bi-search"></i>
+</span>
+<input aria-label="Search grade-level spaces" class="form-control" id="gradeLevelSearch" placeholder="Search grade-level spaces..." type="search"/>
+</div>
+<select aria-label="Filter by status" class="form-select sa-grade-filter" id="gradeLevelStatusFilter">
+<option value="all">
+                            All Statuses
+                        </option>
+<option value="active">
+                            Active
+                        </option>
+<option value="archived">
+                            Archived
+                        </option>
+</select>
+</div>
+</div>
+<!-- GRADE-LEVEL TABLE -->
+<section class="sa-grade-table-card">
+<div class="sa-grade-table-header">
+<div>
+<h2>
+<i class="bi bi-diagram-3 me-2"></i>
+                            Grade-Level Space Records
+                        </h2>
+<p>
+                            Manage academic-level spaces
+                            within your school workspace.
+                        </p>
+</div>
+<span class="text-secondary small" id="gradeResultCount">
+
+                        0 records displayed
+
+                    </span>
+</div>
+<div class="table-responsive">
+<table class="table sa-grade-table align-middle">
+<thead>
+<tr>
+<th>Grade-Level Space</th>
+<th>Status</th>
+<th class="text-end">
+                                    Actions
+                                </th>
+</tr>
+</thead>
+<tbody id="gradeLevelTableBody"></tbody>
+</table>
+</div>
+<!-- EMPTY STATE -->
+<div class="sa-grade-empty" hidden="" id="gradeEmptyState">
+<i class="bi bi-folder2-open"></i>
+<strong>No Grade-Level Spaces Found</strong>
+<p class="small mt-2 mb-0">
+
+                        Try changing your search or status
+                        filter, or add a new Grade-Level Space.
+
+                    </p>
+</div>
+</section>
+<!-- INFORMATION NOTICE -->
+<div class="sa-wizard-info mt-3">
+<i class="bi bi-shield-check"></i>
+<span>
+
+                    Archiving preserves academic history.
+                    Do not permanently delete Grade-Level Spaces
+                    that may have related Sections, Offerings,
+                    enrollments or historical academic records.
+
+                </span>
+</div>
+<p class="text-secondary small mt-3 mb-0">Connected to the authorized local backend. Changes require server confirmation.</p>
+</section>
+<!-- FOOTER -->
+<footer class="main-footer">
+
+            GabayAral © <span id="saFooterYear">2026</span>
+
+            | School Administrator Workspace
+
+        </footer>
+</main>
+</div>
+<!-- =====================================
+     CREATE / EDIT MODAL
+====================================== -->
+<div aria-labelledby="gradeLevelModalTitle" aria-modal="true" class="modal fade sa-grade-modal" hidden="" id="gradeLevelModal" role="dialog" tabindex="-1">
+<div class="modal-dialog modal-dialog-centered">
+<div class="modal-content">
+<form id="gradeLevelForm" method="post">
+<div class="modal-header">
+<h2 class="modal-title" id="gradeLevelModalTitle">
+
+                        Create Grade-Level Space
+
+                    </h2>
+<button aria-label="Close" class="btn-close" data-ga-close="" type="button">
+</button>
+</div>
+<div class="modal-body">
+<input id="gradeLevelRecordId" type="hidden"/>
+<div class="mb-3">
+<label class="form-label" for="gradeLevelName">
+
+                            Grade-Level Space Name
+
+                        </label>
+<input class="form-control" id="gradeLevelName" placeholder="Example: Grade 7" required="" type="text"/>
+</div>
+<div aria-live="polite" class="small text-danger" id="gradeLevelModalMessage">
+</div>
+<div class="sa-wizard-info">
+<i class="bi bi-info-circle"></i>
+<span>Changes are saved through the authorized API. Archive and restore requests require a reason and are validated by the backend.</span>
+</div>
+<div class="mb-3" hidden="" id="gaEditReasonGroup"><label class="form-label" for="gaEditReason">Reason for edit</label><textarea class="form-control" id="gaEditReason" maxlength="2000" rows="2"></textarea></div></div>
+<div class="modal-footer">
+<button class="btn-ga btn-ga-outline" data-ga-close="" type="button">
+
+                        Cancel
+
+                    </button>
+<button class="btn-ga btn-ga-primary" disabled="disabled" type="submit">
+<i class="bi bi-check-lg"></i>
+
+                        Save Grade-Level Space
+
+                    </button>
+</div>
+</form>
+</div>
+</div>
+</div>
+<!-- BOOTSTRAP JAVASCRIPT -->
+<!-- SHARED LAYOUT -->
+<!-- SCHOOL ADMINISTRATOR -->
+<script defer="" src="/assets/js/live-api.js"></script><script defer="" src="/assets/js/layout.js"></script><script defer="" src="/assets/js/school-admin-live.js"></script></body>
+</html>

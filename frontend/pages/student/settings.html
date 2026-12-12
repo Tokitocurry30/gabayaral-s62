@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#16324F">
+
+    <title>EasyAccess | GabayAral</title>
+
+    <!-- BOOTSTRAP -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- BOOTSTRAP ICONS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- INTER FONT -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- SHARED CSS -->
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/components.css">
+    <link rel="stylesheet" href="../../assets/css/responsive.css">
+    <link rel="stylesheet" href="../../assets/css/layout.css">
+
+    <!-- STUDENT CSS -->
+    <link rel="stylesheet" href="../../assets/css/student.css">
+<meta name="gabayaral-live" content="s62-v1">
+</head>
+
+<body>
+
+<div class="app-shell student-app">
+
+    <!-- STUDENT SIDEBAR -->
+    <aside class="sidebar student-sidebar" id="sidebar">
+
+        <div class="brand-block">
+            <a href="dashboard.html" class="brand" aria-label="GabayAral Student Dashboard">
+                <i class="bi bi-book-half"></i>
+                <span>GabayAral</span>
+            </a>
+            <span class="role-pill">Student Workspace</span>
+        </div>
+
+        <nav class="side-nav" aria-label="Student workspace navigation">
+    <div class="nav-group"><p class="nav-heading">Overview</p>
+        <a href="dashboard.html" class="side-link"><i class="bi bi-grid-1x2-fill"></i><span>Dashboard</span></a>
+        <a href="my-offerings.html" class="side-link"><i class="bi bi-journal-bookmark"></i><span>My Subject Offerings</span></a>
+        <a href="my-tasks.html" class="side-link"><i class="bi bi-list-check"></i><span>MyTasks</span></a>
+    </div>
+    <div class="nav-group"><p class="nav-heading">Learning</p>
+        <a href="activities.html" class="side-link"><i class="bi bi-journal-text"></i><span>Activities</span></a>
+        <a href="submissions.html" class="side-link"><i class="bi bi-file-earmark-arrow-up"></i><span>Submissions &amp; Revisions</span></a>
+        <a href="quizzes.html" class="side-link"><i class="bi bi-ui-checks"></i><span>Quizzes</span></a>
+        <a href="grades.html" class="side-link"><i class="bi bi-clipboard-data"></i><span>Grades &amp; Feedback</span></a>
+        <a href="grade-reviews.html" class="side-link"><i class="bi bi-clipboard-check"></i><span>Grade Review Requests</span></a>
+    </div>
+    <div class="nav-group"><p class="nav-heading">Communication</p>
+        <a href="announcements.html" class="side-link"><i class="bi bi-megaphone"></i><span>Announcements</span></a>
+        <a href="calendar.html" class="side-link"><i class="bi bi-calendar3"></i><span>Calendar</span></a>
+        <a href="notifications.html" class="side-link"><i class="bi bi-bell"></i><span>Notifications</span></a>
+    </div>
+    <div class="nav-group"><p class="nav-heading">Personal</p>
+        <a href="settings.html" class="side-link active" aria-current="page"><i class="bi bi-universal-access"></i><span>EasyAccess &amp; Profile</span></a>
+    </div>
+</nav>
+
+        <div class="sidebar-footer">
+            <span class="footer-dot"></span>
+            Student Workspace
+        </div>
+
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- MAIN AREA -->
+    <main class="main-area">
+
+        <header class="topbar student-topbar">
+
+            <button type="button"
+                class="icon-button-ga mobile-menu"
+                id="menuToggle"
+                aria-label="Open navigation"
+                aria-expanded="false">
+                <i class="bi bi-list"></i>
+            </button>
+
+            <div class="breadcrumbs" aria-label="Breadcrumb">
+                <i class="bi bi-house-door-fill"></i>
+                <span>Student Workspace</span>
+                <span>/</span>
+                <strong>EasyAccess</strong>
+            </div>
+
+            <div class="topbar-tools student-topbar-tools">
+
+                <div class="student-school-label" aria-label="Current school">
+                    <i class="bi bi-bank"></i>
+                    <span>Loading school…</span>
+                    
+                </div>
+
+                <label class="search-box student-search-box">
+                    <i class="bi bi-search" aria-hidden="true"></i>
+                    <input type="search"
+                        id="studentPageSearch"
+                        placeholder="Search this page"
+                        aria-label="Search this page">
+                </label>
+
+                <a href="notifications.html" class="icon-button-ga student-notification-button"
+                    aria-label="Open notifications"
+                    title="Notifications">
+                    <i class="bi bi-bell"></i>
+                    </a>
+
+                <div class="student-profile-wrapper" id="studentProfileWrapper">
+                    <button type="button"
+                        class="profile-button student-profile-button"
+                        id="studentProfileButton"
+                        aria-label="Student account menu"
+                        aria-expanded="false"
+                        aria-controls="studentProfileMenu">
+                        <span class="avatar"><i class="bi bi-person-fill"></i></span>
+                        <span>Student</span>
+                        <i class="bi bi-chevron-down student-profile-chevron"></i>
+                    </button>
+
+                    <div class="student-profile-menu" id="studentProfileMenu" hidden>
+                        <div class="student-profile-menu-header">
+                            <span class="student-profile-menu-avatar"><i class="bi bi-person-fill"></i></span>
+                            <div>
+                                <strong>Student Account</strong>
+                                <small>Signed in</small>
+                            </div>
+                        </div>
+                        <button type="button" id="studentLogout" class="student-profile-menu-item">Sign out</button>
+                        <a href="settings.html" class="student-profile-menu-item">
+                            <i class="bi bi-person-gear"></i>
+                            <span>Profile &amp; Preferences</span>
+                        </a>
+                        <a href="settings.html#studentSecurityPanel" class="student-profile-menu-item">
+                            <i class="bi bi-shield-lock"></i>
+                            <span>Account Security</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </header>
+
+<section class="main-content student-content" data-page="settings">
+            <section class="student-welcome"><div><h1>EasyAccess</h1>
+            <p id="studentStatus" role="status">Loading…</p></div></section>
+            <div id="studentWorkspace"></div>
+        </section>
+    </main>
+</div>
+</body>
+</html>

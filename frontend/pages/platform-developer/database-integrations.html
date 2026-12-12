@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#16324F">
+
+    <title>Database and Integrations | GabayAral</title>
+
+    <!-- BOOTSTRAP -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- BOOTSTRAP ICONS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- INTER FONT -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- GLOBAL CSS -->
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/components.css">
+    <link rel="stylesheet" href="../../assets/css/responsive.css">
+    <link rel="stylesheet" href="../../assets/css/layout.css">
+
+    <!-- DEVELOPER CSS -->
+    <link rel="stylesheet" href="../../assets/css/platform-developer.css">
+<meta name="gabayaral-live" content="s62-v1"></head>
+<body><div class="app-shell platform-developer-app" data-pdev-page="database-integrations">
+<aside class="sidebar pdev-sidebar" id="sidebar">
+                <div class="brand-block">
+                    <a href="dashboard.html" class="brand">
+                        <i class="bi bi-book-half"></i>
+                        <span>GabayAral</span>
+                    </a>
+                    <span class="role-pill">
+                        Platform Developer
+                    </span>
+                </div>
+                <nav class="side-nav" aria-label="Platform Developer navigation">
+                <div class="nav-group">
+                    <p class="nav-heading">
+                        Overview
+                    </p>
+                    <a href="dashboard.html" class="side-link">
+                        <i class="bi bi-grid-1x2-fill"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </div>
+                <div class="nav-group">
+                    <p class="nav-heading">
+                        Development
+                    </p>
+                    <a href="technical-issues.html" class="side-link">
+                        <i class="bi bi-bug"></i>
+                        <span>Technical Issues</span>
+                    </a>
+                    <a href="code-quality-assurance.html" class="side-link">
+                        <i class="bi bi-code-slash"></i>
+                        <span>Code and Quality Assurance</span>
+                    </a>
+                </div>
+                <div class="nav-group">
+                    <p class="nav-heading">
+                        Release and Deployment
+                    </p>
+                    <a href="release-management.html" class="side-link">
+                        <i class="bi bi-box-seam"></i>
+                        <span>Release Management</span>
+                    </a>
+                    <a href="deployment-management.html" class="side-link">
+                        <i class="bi bi-rocket-takeoff"></i>
+                        <span>Deployment Management</span>
+                    </a>
+                    <a href="rollback-management.html" class="side-link">
+                        <i class="bi bi-arrow-counterclockwise"></i>
+                        <span>Rollback Management</span>
+                    </a>
+                </div>
+                <div class="nav-group">
+                    <p class="nav-heading">
+                        Technical Operations
+                    </p>
+                    <a href="database-integrations.html" class="side-link active" aria-current="page">
+                        <i class="bi bi-database"></i>
+                        <span>Database and Integrations</span>
+                    </a>
+                    <a href="security-vulnerabilities.html" class="side-link">
+                        <i class="bi bi-shield-exclamation"></i>
+                        <span>Security Vulnerabilities</span>
+                    </a>
+                    <a href="backup-recovery.html" class="side-link">
+                        <i class="bi bi-database-check"></i>
+                        <span>Backup and Recovery</span>
+                    </a>
+                </div>
+                <div class="nav-group">
+                    <p class="nav-heading">
+                        Documentation and Access
+                    </p>
+                    <a href="technical-documentation.html" class="side-link">
+                        <i class="bi bi-file-earmark-text"></i>
+                        <span>Technical Documentation</span>
+                    </a>
+                    <a href="access-requests.html" class="side-link">
+                        <i class="bi bi-key"></i>
+                        <span>Access Requests</span>
+                    </a>
+                </div>
+                <div class="nav-group">
+                    <p class="nav-heading">
+                        My Account
+                    </p>
+                    <a href="notifications-security.html" class="side-link">
+                        <i class="bi bi-bell"></i>
+                        <span>Notifications and Security</span>
+                    </a>
+                </div>
+                </nav>
+                <div class="sidebar-footer">
+                    <span class="footer-dot"></span>
+                    Developer Workspace
+                </div>
+            </aside>
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+<main class="main-area"><header class="topbar pdev-topbar">
+                <!-- MOBILE MENU -->
+                <button type="button" class="pdev-icon-button mobile-menu" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+                    <i class="bi bi-list"></i>
+                </button>
+                <!-- BREADCRUMBS -->
+                <div class="breadcrumbs">
+                    <i class="bi bi-house-door-fill"></i>
+                    <span>Platform Development</span>
+                    <span>/</span>
+                    <strong>Database and Integrations</strong>
+                </div>
+                <!-- TOPBAR TOOLS -->
+                <div class="topbar-tools pdev-topbar-tools">
+                    <!-- SEARCH -->
+                    <label class="search-box pdev-search-box">
+                        <i class="bi bi-search"></i>
+                        <input type="search" id="pdevGlobalSearch" placeholder="Search this page..." aria-label="Search current page">
+                    </label>
+                    <!-- REFRESH -->
+                    <button type="button" class="pdev-icon-button" data-pdev-refresh="" aria-label="Refresh page view" title="Refresh page view">
+                        <i class="bi bi-arrow-clockwise"></i>
+                    </button>
+                    <!-- NOTIFICATIONS -->
+                    <a href="notifications-security.html" class="pdev-icon-button" aria-label="Notifications" title="Notifications">
+                        <i class="bi bi-bell"></i>
+                        
+                    </a>
+                    <!-- PROFILE -->
+                    <div class="pdev-profile-wrapper" id="pdevProfileWrapper">
+                        <button type="button" class="pdev-profile-button" id="pdevProfileButton" aria-expanded="false" aria-controls="pdevProfileMenu">
+                            <span class="pdev-avatar">
+                                <i class="bi bi-person-fill"></i>
+                            </span>
+                            <span class="pdev-profile-label">
+                                Platform Developer
+                            </span>
+                            <i class="bi bi-chevron-down"></i>
+                        </button>
+                        <!-- PROFILE MENU -->
+                        <div class="pdev-profile-menu" id="pdevProfileMenu" hidden="">
+                            <div class="pdev-profile-menu-header">
+                                <span class="pdev-profile-menu-avatar">
+                                    <i class="bi bi-person-fill"></i>
+                                </span>
+                                <div>
+                                    <strong>
+                                        Platform Developer
+                                    </strong>
+                                    <small>
+                                        Authenticated workspace
+                                    </small>
+                                </div>
+                            </div>
+                            <div class="pdev-profile-divider"></div>
+                            <a href="notifications-security.html" class="pdev-profile-menu-item">
+                                <i class="bi bi-person-gear"></i>
+                                Account and Security
+                            </a>
+                            <a href="access-requests.html" class="pdev-profile-menu-item">
+                                <i class="bi bi-key"></i>
+                                My Access Requests
+                            </a>
+                            <div class="pdev-profile-divider"></div>
+                            <button type="button" class="pdev-profile-menu-item" data-pdev-signout="">
+                                <i class="bi bi-box-arrow-right"></i>
+                                Sign Out
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+<section class="main-content pdev-content"><div class="pdev-page"><header class="pdev-page-header">
+                    <div>
+                        <span class="pdev-eyebrow">
+                            TECHNICAL OPERATIONS / PDEV-07
+                        </span>
+                        <h1 class="pdev-page-title">
+                            Database and Integrations
+                        </h1>
+                        <p class="pdev-page-description">
+                            Review authorized database maintenance,
+                            migration requirements and application
+                            integration concerns.
+                        </p>
+                        <div class="pdev-page-meta">
+                            <span>
+                                <i class="bi bi-calendar3"></i>
+                                <span data-pdev-date=""></span>
+                            </span>
+                            <span>
+                                <i class="bi bi-database"></i>
+                                Technical Operations
+                            </span>
+                        </div>
+                    </div>
+                    <span class="pdev-header-icon">
+                        <i class="bi bi-database"></i>
+                    </span>
+                </header>
+<p role="status" id="devStatus">Loading…</p><div id="devLive"></div>
+</div></section><footer class="main-footer pdev-footer">GabayAral | Platform Development</footer>
+</main></div></body></html>

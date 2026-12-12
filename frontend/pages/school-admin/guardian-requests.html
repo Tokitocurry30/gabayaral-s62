@@ -1,0 +1,405 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Review referred Guardian connection requests in GabayAral." name="description"/>
+<meta content="#16324F" name="theme-color"/>
+<title>Referred Guardian Request Review | GabayAral</title>
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- GLOBAL DESIGN SYSTEM -->
+<link href="../../assets/css/style.css" rel="stylesheet"/>
+<link href="../../assets/css/components.css" rel="stylesheet"/>
+<link href="../../assets/css/responsive.css" rel="stylesheet"/>
+<!-- SHARED LAYOUT -->
+<link href="../../assets/css/layout.css" rel="stylesheet"/>
+<!-- SCHOOL ADMINISTRATOR -->
+<link href="../../assets/css/school-admin.css" rel="stylesheet"/>
+<meta content="s62-v1" name="gabayaral-live"/><link href="/assets/css/live-integration.css" rel="stylesheet"/></head>
+<body data-ga-page="guardian-requests.html">
+<div class="app-shell">
+<!-- =====================================
+         SIDEBAR
+    ====================================== -->
+<aside aria-label="School Administrator navigation" class="sidebar" id="sidebar">
+<div class="brand-block">
+<a class="brand" href="dashboard.html">
+<i class="bi bi-book-half"></i>
+<span>GabayAral</span>
+</a>
+<span class="role-pill">
+                School Administrator
+            </span>
+</div>
+<nav class="side-nav">
+<div class="nav-group">
+<p class="nav-heading">Overview</p>
+<a class="side-link" href="dashboard.html">
+<i class="bi bi-grid-1x2-fill"></i>
+<span>Dashboard</span>
+</a>
+</div>
+<div class="nav-group">
+<p class="nav-heading">School Management</p>
+<a href="school-profile.html" class="side-link">
+<i class="bi bi-building"></i>
+<span>School Profile</span>
+</a>
+<a href="school-setup.html" class="side-link">
+<i class="bi bi-sliders"></i>
+<span>School Setup</span>
+</a>
+<a class="side-link" href="grade-levels.html">
+<i class="bi bi-diagram-3"></i>
+<span>Grade-Level Spaces</span>
+</a>
+<a class="side-link" href="sections.html">
+<i class="bi bi-people"></i>
+<span>Sections</span>
+</a>
+<a class="side-link" href="subject-library.html">
+<i class="bi bi-book"></i>
+<span>Subject Library</span>
+</a>
+<a class="side-link" href="subject-offerings.html">
+<i class="bi bi-journal-bookmark"></i>
+<span>Subject Offerings</span>
+</a>
+<a href="copy-subjects.html" class="side-link">
+<i class="bi bi-copy"></i>
+<span>Copy Subjects</span>
+</a>
+</div>
+<div class="nav-group">
+<p class="nav-heading">Teacher Management</p>
+<a class="side-link" href="teachers.html">
+<i class="bi bi-person-workspace"></i>
+<span>Teacher Directory</span>
+</a>
+<a class="side-link" href="teacher-invitations.html">
+<i class="bi bi-envelope-paper"></i>
+<span>Teacher Invitations</span>
+</a>
+<a href="teacher-replacement.html" class="side-link">
+<i class="bi bi-arrow-left-right"></i>
+<span>Teacher Replacement</span>
+</a>
+</div>
+<div class="nav-group">
+<p class="nav-heading">Student Management</p>
+<a href="student-enrollments.html" class="side-link">
+<i class="bi bi-mortarboard"></i>
+<span>Student Enrollments</span>
+</a>
+<a href="student-codes.html" class="side-link">
+<i class="bi bi-upc-scan"></i>
+<span>Student Subject Codes</span>
+</a>
+<a href="parent-codes.html" class="side-link">
+<i class="bi bi-qr-code"></i>
+<span>Parent Section Codes</span>
+</a>
+</div>
+<div class="nav-group">
+<p class="nav-heading">Guardian Management</p>
+<a aria-current="page" class="side-link active" href="guardian-requests.html">
+<i class="bi bi-person-check"></i>
+<span>Referred Guardian Requests</span>
+</a>
+</div>
+<div class="nav-group">
+<p class="nav-heading">Communication</p>
+<a href="announcements.html" class="side-link">
+<i class="bi bi-megaphone"></i>
+<span>School Announcements</span>
+</a>
+</div>
+<div class="nav-group">
+<p class="nav-heading">Records &amp; Workspace</p>
+<a href="archives.html" class="side-link">
+<i class="bi bi-archive"></i>
+<span>Archive &amp; Restoration</span>
+</a>
+<a href="deactivation-request.html" class="side-link">
+<i class="bi bi-building-x"></i>
+<span>Workspace Deactivation</span>
+</a>
+<a class="side-link" href="activity-history.html">
+<i class="bi bi-clock-history"></i>
+<span>Activity History</span>
+</a>
+</div>
+<div class="nav-group">
+<p class="nav-heading">Account</p>
+<a class="side-link" href="activity-history.html">
+<i class="bi bi-bell"></i>
+<span>Notifications</span>
+</a>
+<a href="easy-access.html" class="side-link">
+<i class="bi bi-universal-access"></i>
+<span>EasyAccess</span>
+</a>
+<a href="dashboard.html" class="side-link">
+<i class="bi bi-box-arrow-right"></i>
+<span>Return to Homepage</span>
+</a>
+</div>
+</nav>
+<div class="sidebar-footer">
+<span class="footer-dot"></span>
+            School Workspace
+        </div>
+</aside>
+<!-- MOBILE BACKDROP -->
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+<!-- =====================================
+         MAIN AREA
+    ====================================== -->
+<main class="main-area">
+<!-- TOPBAR -->
+<header class="topbar">
+<button aria-expanded="false" aria-label="Open navigation" class="icon-button-ga mobile-menu" id="menuToggle" type="button">
+<i class="bi bi-list"></i>
+</button>
+<div class="breadcrumbs">
+<i class="bi bi-house-door-fill"></i>
+<span>School Administration</span>
+<span>/</span>
+<strong>Referred Guardian Requests</strong>
+</div>
+<div class="topbar-tools">
+<div class="school-selector-wrapper" id="schoolSelectorWrapper">
+<button aria-controls="schoolSelectMenu" aria-expanded="false" aria-label="Select school workspace" class="school-select" id="schoolSelectButton" type="button">
+<span class="school-select-current">
+<i class="bi bi-bank me-1"></i>
+<span id="schoolSelectCurrentName">Loading school...</span>
+</span>
+<i class="bi bi-chevron-down school-select-chevron"></i>
+</button>
+<div aria-label="Available school workspaces" class="school-select-menu" hidden="" id="schoolSelectMenu" role="menu">
+<div class="school-select-menu-header">
+<strong>School Workspaces</strong>
+<span>Select an available workspace</span>
+</div>
+<div class="school-select-menu-footer">Only authorized School Administrator workspaces are listed.</div>
+</div>
+</div>
+<a aria-label="Open activity history and notifications" class="icon-button-ga" href="activity-history.html" title="Notifications">
+<i class="bi bi-bell"></i>
+</a>
+<div class="admin-profile-wrapper" id="adminProfileWrapper">
+<button aria-controls="adminProfileMenu" aria-expanded="false" aria-label="Administrator account menu" class="profile-button" id="adminProfileButton" type="button">
+<span class="avatar">
+<i class="bi bi-person-fill"></i>
+</span>
+<span>Administrator</span>
+<i class="bi bi-chevron-down admin-profile-chevron"></i>
+</button>
+<div aria-label="Administrator account options" class="admin-profile-menu" hidden="" id="adminProfileMenu">
+<div class="admin-profile-menu-header">
+<span class="admin-profile-menu-avatar">
+<i class="bi bi-person-fill"></i>
+</span>
+<div>
+<strong>Administrator</strong>
+<small>School Administrator</small>
+</div>
+</div>
+<div class="admin-profile-menu-divider"></div>
+<a href="easy-access.html" class="admin-profile-menu-item">
+<i class="bi bi-person-gear"></i>
+<span>Profile Settings</span>
+</a>
+<a href="easy-access.html" class="admin-profile-menu-item">
+<i class="bi bi-universal-access"></i>
+<span>EasyAccess</span>
+</a>
+<button class="admin-profile-menu-item" disabled="disabled" id="adminAccountSecurityButton" type="button">
+<i class="bi bi-shield-lock"></i>
+<span>Account Security</span>
+<small>Coming soon</small>
+</button>
+<div class="admin-profile-menu-divider"></div>
+<button class="admin-profile-menu-item danger" id="adminSignOutButton" type="button">
+<i class="bi bi-box-arrow-right"></i>
+<span>Sign Out</span>
+</button>
+</div>
+</div>
+</div>
+</header>
+<!-- PAGE CONTENT -->
+<div class="ga-live-toolbar"><span aria-live="polite" id="gaLiveStatus" role="status">Loading authorized workspace...</span> <a href="/pages/auth/login.html">Switch role / workspace</a> <button class="btn-ga btn-ga-outline" id="gaRefresh" type="button">Refresh</button> <button class="btn-ga btn-ga-outline" id="gaSignOut" type="button">Sign out</button></div><section aria-busy="true" class="main-content" hidden="" inert="">
+<!-- PAGE HEADING -->
+<div class="page-heading">
+<div>
+<h1>Referred Guardian Request Review</h1>
+<p>
+                        Review unresolved Guardian connection
+                        cases referred by authorized Teachers
+                        for additional verification.
+                    </p>
+</div>
+<div class="heading-actions">
+<a href="parent-codes.html" class="btn-ga btn-ga-outline">
+<i class="bi bi-qr-code"></i>
+
+                        Parent Section Codes
+
+                    </a>
+</div>
+</div>
+<!-- PERMISSION NOTICE -->
+<div class="sa-guardian-note">
+<i class="bi bi-shield-check me-2"></i>
+<strong>Review responsibility:</strong>
+
+                Ordinary Guardian requests are reviewed
+                by authorized Teachers for their assigned
+                Sections. This page is for unresolved
+                or referred cases and authorized registrar duties.
+
+            </div>
+<!-- SUMMARY CARDS -->
+<div class="sa-guardian-summary mt-3">
+<div class="sa-guardian-summary-card">
+<span>Total Referred Records</span>
+<strong id="guardianRequestTotalCount">--</strong>
+</div>
+<div class="sa-guardian-summary-card">
+<span>Awaiting Review</span>
+<strong id="guardianRequestPendingCount">--</strong>
+</div>
+<div class="sa-guardian-summary-card">
+<span>Approved</span>
+<strong id="guardianRequestApprovedCount">Not available</strong>
+</div>
+<div class="sa-guardian-summary-card">
+<span>Rejected</span>
+<strong id="guardianRequestRejectedCount">Not available</strong>
+</div>
+</div>
+<!-- FEEDBACK -->
+<div aria-live="polite" class="sa-guardian-message" id="guardianRequestMessage" role="status">
+</div>
+<!-- =================================
+                 REQUEST TABLE
+            ================================== -->
+<section class="sa-guardian-section">
+<div class="sa-guardian-section-header">
+<div>
+<h2>
+<i class="bi bi-person-check me-2"></i>
+                            Referred Guardian Connection Requests
+                        </h2>
+<p>
+                            Review the Guardian, Student,
+                            official Section Placement
+                            and referral information.
+                        </p>
+</div>
+<span class="badge bg-warning-subtle text-warning-emphasis">
+                        Referred Cases
+                    </span>
+</div>
+<!-- FILTERS -->
+<div class="sa-guardian-toolbar">
+<div class="input-group sa-guardian-search">
+<span class="input-group-text bg-white">
+<i class="bi bi-search"></i>
+</span>
+<input aria-label="Search Guardian requests" class="form-control" id="guardianRequestSearch" placeholder="Search Guardian or Student..." type="search"/>
+</div>
+<select aria-label="Filter by Grade-Level Space" class="form-select sa-guardian-filter" id="guardianRequestGradeFilter">
+<option value="all">
+                            All Grade-Level Spaces
+                        </option>
+</select>
+<select aria-label="Filter Guardian request status" class="form-select sa-guardian-filter" disabled="disabled" id="guardianRequestStatusFilter"><option>Pending referred requests only</option></select>
+<span class="text-secondary small" id="guardianRequestResultCount">
+
+                        0 requests displayed
+
+                    </span>
+</div>
+<!-- TABLE -->
+<div class="table-responsive">
+<table class="table sa-guardian-table align-middle">
+<thead>
+<tr>
+<th>Guardian</th>
+<th>Student</th>
+<th>Official Placement</th>
+<th>Request date</th>
+<th>Status</th>
+<th class="text-end">Actions</th>
+</tr>
+</thead>
+<tbody id="guardianRequestTableBody"></tbody>
+</table>
+</div>
+<!-- EMPTY STATE -->
+<div class="sa-guardian-empty" hidden="" id="guardianRequestEmptyState">
+<i class="bi bi-person-check"></i>
+<strong>No Guardian Requests Found</strong>
+<p class="small mt-2 mb-0">
+                        Try changing your search or filters.
+                    </p>
+</div>
+</section>
+<!-- CANONICAL REFERENCE NOTICE -->
+<div class="sa-guardian-note mt-3">
+<i class="bi bi-diagram-3 me-2"></i>
+<strong>Placement integrity:</strong>
+
+                Each request must reference the exact official
+                Student Section Placement using
+                <code>section_enrollment_id</code>.
+                The Student, Section and School references
+                must match that placement.
+
+            </div>
+<!-- PRIVACY NOTICE -->
+<div class="sa-guardian-note warning">
+<i class="bi bi-shield-lock me-2"></i>
+<strong>Privacy and access:</strong>
+
+                Approval applies only to the specific
+                Guardian–Student–Section relationship.
+                It does not grant access to other Students,
+                other Sections or unrelated school records.
+                Student approval is not required.
+
+            </div>
+<p class="text-secondary small mt-3 mb-0">Connected to the authorized local backend. Changes require server confirmation.</p>
+</section>
+<!-- FOOTER -->
+<footer class="main-footer">
+
+            GabayAral © <span id="saFooterYear">2026</span>
+
+            | School Administrator Workspace
+
+        </footer>
+</main>
+</div>
+<!-- =====================================
+     REVIEW GUARDIAN REQUEST MODAL
+====================================== -->
+<!-- =====================================
+     APPROVE / REJECT DECISION MODAL
+====================================== -->
+<!-- BOOTSTRAP JAVASCRIPT -->
+<!-- SHARED LAYOUT -->
+<!-- SCHOOL ADMINISTRATOR -->
+<script defer="" src="/assets/js/live-api.js"></script><script defer="" src="/assets/js/layout.js"></script><script defer="" src="/assets/js/school-admin-live.js"></script></body>
+</html>

@@ -1,0 +1,2579 @@
+
+/* ============================================================
+   GABAYARAL
+   PLATFORM DEVELOPER DESIGN SYSTEM
+
+   VERSION: F14.4
+   ROLE: PLATFORM DEVELOPER
+
+   DEPENDENCIES:
+   - style.css
+   - components.css
+   - layout.css
+   - responsive.css
+   - Bootstrap 5
+   - Bootstrap Icons
+
+   SCOPE:
+   - Platform Developer workspace only
+
+   IMPORTANT:
+   This stylesheet does not modify the Administrator design.
+============================================================ */
+
+
+/* ============================================================
+   01. DEVELOPER VARIABLES
+============================================================ */
+
+.platform-developer-app {
+
+    --pd-navy: #16324F;
+    --pd-dark-navy: #102E49;
+
+    --pd-teal: #0F766E;
+    --pd-turquoise: #19C5B7;
+
+    --pd-blue: #2563EB;
+    --pd-green: #15803D;
+    --pd-purple: #7C3AED;
+    --pd-amber: #B45309;
+    --pd-red: #B91C1C;
+
+    --pd-bg: #F8FAFC;
+    --pd-white: #FFFFFF;
+    --pd-gray: #F1F5F9;
+
+    --pd-ink: #14243B;
+    --pd-muted: #64748B;
+    --pd-border: #E2E8F0;
+
+    --pd-radius: 12px;
+
+    --pd-shadow:
+        0 2px 8px rgba(15, 35, 55, .045);
+
+    min-height: 100vh;
+
+    background: var(--pd-bg);
+    color: var(--pd-ink);
+
+    font-family: "Inter", sans-serif;
+
+}
+
+
+/* ============================================================
+   02. BOX SIZING AND BASE
+============================================================ */
+
+.platform-developer-app *,
+.platform-developer-app *::before,
+.platform-developer-app *::after {
+
+    box-sizing: border-box;
+
+}
+
+
+.platform-developer-app button,
+.platform-developer-app input,
+.platform-developer-app select,
+.platform-developer-app textarea {
+
+    font: inherit;
+
+}
+
+
+.platform-developer-app [hidden] {
+
+    display: none !important;
+
+}
+
+
+/* ============================================================
+   03. SIDEBAR
+============================================================ */
+
+.platform-developer-app .pdev-sidebar {
+
+    background: linear-gradient(
+        180deg,
+        #102E49,
+        #0E2A43
+    );
+
+    color: #FFFFFF;
+
+}
+
+
+.platform-developer-app .pdev-sidebar .brand-block {
+
+    padding: 20px 18px 16px;
+    margin: 0 12px;
+
+}
+
+
+.platform-developer-app .pdev-sidebar .brand {
+
+    font-size: 22px;
+    font-weight: 800;
+
+}
+
+
+.platform-developer-app .pdev-sidebar .brand i {
+
+    color: var(--pd-turquoise);
+
+}
+
+
+.platform-developer-app .pdev-sidebar .role-pill {
+
+    margin-left: 37px;
+
+    padding: 5px 9px;
+
+    font-size: 10px;
+
+}
+
+
+.platform-developer-app .pdev-sidebar .side-nav {
+
+    padding: 10px 11px 16px;
+
+}
+
+
+.platform-developer-app .pdev-sidebar .nav-group {
+
+    padding: 9px 0;
+
+}
+
+
+.platform-developer-app .pdev-sidebar .nav-heading {
+
+    font-size: 9px;
+    letter-spacing: .7px;
+
+}
+
+
+.platform-developer-app .pdev-sidebar .side-link {
+
+    min-height: 39px;
+
+    gap: 10px;
+
+    padding: 9px 11px;
+
+    border-radius: 7px;
+
+    font-size: 11px;
+
+}
+
+
+.platform-developer-app .pdev-sidebar .side-link i {
+
+    width: 18px;
+
+    font-size: 15px;
+
+}
+
+
+.platform-developer-app .pdev-sidebar .side-link.active {
+
+    background: var(--pd-teal);
+    color: #FFFFFF;
+
+}
+
+
+.platform-developer-app .pdev-sidebar .sidebar-footer {
+
+    font-size: 10px;
+
+}
+
+
+/* ============================================================
+   04. TOPBAR
+============================================================ */
+
+.platform-developer-app .pdev-topbar {
+
+    min-height: 64px;
+
+    padding: 0 22px;
+
+    background: #FFFFFF;
+
+    border-bottom: 1px solid var(--pd-border);
+
+}
+
+
+.platform-developer-app .pdev-topbar-tools {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    min-width: 0;
+
+}
+
+
+.platform-developer-app .breadcrumbs {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    min-width: 0;
+
+    color: var(--pd-muted);
+
+    font-size: 11px;
+
+    white-space: nowrap;
+
+}
+
+
+.platform-developer-app .breadcrumbs i {
+
+    color: var(--pd-blue);
+
+}
+
+
+.platform-developer-app .breadcrumbs strong {
+
+    color: var(--pd-ink);
+
+}
+
+
+.platform-developer-app .pdev-icon-button {
+
+    position: relative;
+
+    display: inline-grid;
+
+    width: 37px;
+    height: 37px;
+
+    flex: 0 0 37px;
+
+    place-items: center;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    background: #FFFFFF;
+    color: #475569;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+    transition: .15s ease;
+
+}
+
+
+.platform-developer-app .pdev-icon-button:hover {
+
+    border-color: var(--pd-border);
+
+    background: #F8FAFC;
+
+    color: var(--pd-teal);
+
+}
+
+
+.platform-developer-app .pdev-icon-button:focus-visible {
+
+    outline: 3px solid rgba(15, 118, 110, .2);
+
+    outline-offset: 2px;
+
+}
+
+
+.platform-developer-app .pdev-search-box {
+
+    width: min(260px, 23vw);
+
+    min-height: 37px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 7px 10px;
+
+    border: 1px solid var(--pd-border);
+
+    border-radius: 8px;
+
+    background: #FFFFFF;
+
+    color: var(--pd-muted);
+
+}
+
+
+.platform-developer-app .pdev-search-box input {
+
+    width: 100%;
+    min-width: 0;
+
+    border: 0;
+    outline: 0;
+
+    background: transparent;
+
+    color: var(--pd-ink);
+
+    font-size: 10px;
+
+}
+
+
+.platform-developer-app .pdev-search-box:focus-within {
+
+    border-color: #80C5B8;
+
+    box-shadow:
+        0 0 0 3px rgba(15, 118, 110, .08);
+
+}
+
+
+.platform-developer-app .pdev-notification-dot {
+
+    position: absolute;
+
+    top: 6px;
+    right: 7px;
+
+    width: 7px;
+    height: 7px;
+
+    border: 1px solid #FFFFFF;
+
+    border-radius: 50%;
+
+    background: #EF4444;
+
+}
+
+
+/* ============================================================
+   05. PROFILE MENU
+============================================================ */
+
+.platform-developer-app .pdev-profile-wrapper {
+
+    position: relative;
+
+}
+
+
+.platform-developer-app .pdev-profile-button {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    min-height: 39px;
+
+    padding: 3px 5px;
+
+    border: 0;
+
+    border-radius: 8px;
+
+    background: transparent;
+
+    color: var(--pd-ink);
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+}
+
+
+.platform-developer-app .pdev-profile-button:hover {
+
+    background: #F8FAFC;
+
+}
+
+
+.platform-developer-app .pdev-avatar {
+
+    display: grid;
+
+    width: 32px;
+    height: 32px;
+
+    flex: 0 0 32px;
+
+    place-items: center;
+
+    border-radius: 50%;
+
+    background: var(--pd-navy);
+
+    color: #FFFFFF;
+
+    font-size: 15px;
+
+}
+
+
+.platform-developer-app .pdev-profile-menu {
+
+    position: absolute;
+
+    top: calc(100% + 10px);
+
+    right: 0;
+
+    z-index: 1100;
+
+    width: 245px;
+
+    padding: 8px;
+
+    border: 1px solid var(--pd-border);
+
+    border-radius: 11px;
+
+    background: #FFFFFF;
+
+    box-shadow:
+        0 12px 35px rgba(15, 35, 55, .13);
+
+}
+
+
+.platform-developer-app .pdev-profile-menu[hidden] {
+
+    display: none !important;
+
+}
+
+
+.platform-developer-app .pdev-profile-menu-header {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 10px;
+
+}
+
+
+.platform-developer-app .pdev-profile-menu-avatar {
+
+    display: grid;
+
+    width: 38px;
+    height: 38px;
+
+    flex: 0 0 38px;
+
+    place-items: center;
+
+    border-radius: 50%;
+
+    background: #E4F7F4;
+
+    color: var(--pd-teal);
+
+    font-size: 17px;
+
+}
+
+
+.platform-developer-app .pdev-profile-menu-header strong {
+
+    display: block;
+
+    color: var(--pd-navy);
+
+    font-size: 10px;
+
+}
+
+
+.platform-developer-app .pdev-profile-menu-header small {
+
+    color: var(--pd-muted);
+
+    font-size: 9px;
+
+}
+
+
+.platform-developer-app .pdev-profile-divider {
+
+    height: 1px;
+
+    margin: 5px 0;
+
+    background: var(--pd-border);
+
+}
+
+
+.platform-developer-app .pdev-profile-menu-item {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    width: 100%;
+
+    min-height: 37px;
+
+    padding: 8px 10px;
+
+    border: 0;
+
+    border-radius: 7px;
+
+    background: transparent;
+
+    color: #475569;
+
+    font-size: 10px;
+
+    text-align: left;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+}
+
+
+.platform-developer-app .pdev-profile-menu-item:hover {
+
+    background: #F1F5F9;
+
+    color: var(--pd-teal);
+
+}
+
+
+/* ============================================================
+   06. MAIN CONTENT
+============================================================ */
+
+.platform-developer-app .pdev-content {
+
+    width: 100%;
+
+    max-width: 1800px;
+
+    padding: 21px 24px;
+
+    margin: 0 auto;
+
+}
+
+
+.platform-developer-app .pdev-page {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 20px;
+
+}
+
+
+.platform-developer-app .pdev-page-section {
+
+    min-width: 0;
+
+}
+
+
+.platform-developer-app .pdev-page-section[hidden] {
+
+    display: none !important;
+
+}
+
+
+.platform-developer-app .pdev-page-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 18px;
+
+    padding: 22px;
+
+    border: 1px solid var(--pd-border);
+
+    border-radius: var(--pd-radius);
+
+    background: #FFFFFF;
+
+    box-shadow: var(--pd-shadow);
+
+}
+
+
+.platform-developer-app .pdev-eyebrow {
+
+    display: block;
+
+    margin-bottom: 6px;
+
+    color: var(--pd-teal);
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    letter-spacing: .9px;
+
+}
+
+
+.platform-developer-app .pdev-page-title {
+
+    margin: 0;
+
+    color: var(--pd-navy);
+
+    font-size: 25px;
+
+    font-weight: 800;
+
+    letter-spacing: -.4px;
+
+}
+
+
+.platform-developer-app .pdev-page-description {
+
+    max-width: 750px;
+
+    margin: 7px 0 0;
+
+    color: var(--pd-muted);
+
+    font-size: 11px;
+
+    line-height: 1.65;
+
+}
+
+
+.platform-developer-app .pdev-page-meta {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    gap: 9px 15px;
+
+    margin-top: 12px;
+
+    color: var(--pd-muted);
+
+    font-size: 9px;
+
+    font-weight: 600;
+
+}
+
+
+.platform-developer-app .pdev-page-meta span {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+}
+
+
+.platform-developer-app .pdev-page-meta i {
+
+    color: var(--pd-teal);
+
+}
+
+
+.platform-developer-app .pdev-header-icon {
+
+    display: grid;
+
+    width: 58px;
+    height: 58px;
+
+    flex: 0 0 58px;
+
+    place-items: center;
+
+    border-radius: 12px;
+
+    background: #E4F7F4;
+
+    color: var(--pd-teal);
+
+    font-size: 26px;
+
+}
+
+
+/* ============================================================
+   07. DEMO NOTICE
+============================================================ */
+
+.platform-developer-app .pdev-demo-notice {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 10px;
+
+    padding: 12px 15px;
+
+    border: 1px solid #BFDBFE;
+
+    border-radius: 9px;
+
+    background: #EFF6FF;
+
+    color: #1E40AF;
+
+    font-size: 10px;
+
+    line-height: 1.6;
+
+}
+
+
+.platform-developer-app .pdev-demo-notice > i {
+
+    flex: 0 0 auto;
+
+    margin-top: 2px;
+
+    font-size: 15px;
+
+}
+
+
+.platform-developer-app .pdev-demo-notice strong {
+
+    display: block;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+}
+
+
+.platform-developer-app .pdev-demo-notice p {
+
+    margin: 3px 0 0;
+
+}
+
+
+/* ============================================================
+   08. SECTION HEADINGS
+============================================================ */
+
+.platform-developer-app .pdev-section-heading {
+
+    display: flex;
+
+    align-items: flex-end;
+
+    justify-content: space-between;
+
+    gap: 12px;
+
+    margin-bottom: 11px;
+
+}
+
+
+.platform-developer-app .pdev-section-kicker {
+
+    display: block;
+
+    margin-bottom: 4px;
+
+    color: var(--pd-teal);
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    letter-spacing: .8px;
+
+}
+
+
+.platform-developer-app .pdev-section-heading h2 {
+
+    margin: 0;
+
+    color: var(--pd-navy);
+
+    font-size: 15px;
+
+    font-weight: 800;
+
+}
+
+
+.platform-developer-app .pdev-section-heading p {
+
+    margin: 4px 0 0;
+
+    color: var(--pd-muted);
+
+    font-size: 9px;
+
+    line-height: 1.55;
+
+}
+
+
+/* ============================================================
+   09. SUMMARY CARDS
+============================================================ */
+
+.platform-developer-app .pdev-stat-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 12px;
+
+}
+
+
+.platform-developer-app .pdev-stat-card {
+
+    display: flex;
+
+    min-width: 0;
+
+    min-height: 145px;
+
+    flex-direction: column;
+
+    padding: 15px;
+
+    border: 1px solid var(--pd-border);
+
+    border-radius: 11px;
+
+    background: #FFFFFF;
+
+    box-shadow: var(--pd-shadow);
+
+    transition: .15s ease;
+
+}
+
+
+.platform-developer-app .pdev-stat-card:hover {
+
+    border-color: #B8DCD5;
+
+    transform: translateY(-2px);
+
+}
+
+
+.platform-developer-app .pdev-stat-top {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    margin-bottom: 13px;
+
+    color: var(--pd-muted);
+
+    font-size: 9px;
+
+    font-weight: 750;
+
+}
+
+
+.platform-developer-app .pdev-stat-icon {
+
+    display: grid;
+
+    width: 35px;
+    height: 35px;
+
+    flex: 0 0 35px;
+
+    place-items: center;
+
+    border-radius: 9px;
+
+    font-size: 15px;
+
+}
+
+
+.platform-developer-app .pdev-icon-blue {
+    background: #EFF6FF;
+    color: #2563EB;
+}
+
+
+.platform-developer-app .pdev-icon-teal {
+    background: #E4F7F4;
+    color: #0F766E;
+}
+
+
+.platform-developer-app .pdev-icon-amber {
+    background: #FFF7ED;
+    color: #B45309;
+}
+
+
+.platform-developer-app .pdev-icon-purple {
+    background: #F3E8FF;
+    color: #7C3AED;
+}
+
+
+.platform-developer-app .pdev-icon-red {
+    background: #FEF2F2;
+    color: #B91C1C;
+}
+
+
+.platform-developer-app .pdev-stat-value {
+
+    display: block;
+
+    color: var(--pd-navy);
+
+    font-size: 24px;
+
+    font-weight: 800;
+
+    line-height: 1.2;
+
+}
+
+
+.platform-developer-app .pdev-stat-caption {
+
+    margin-top: auto;
+
+    padding-top: 8px;
+
+    color: #94A3B8;
+
+    font-size: 9px;
+
+    line-height: 1.5;
+
+}
+
+
+.platform-developer-app .pdev-stat-link {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    margin-top: 9px;
+
+    color: var(--pd-teal);
+
+    font-size: 9px;
+
+    font-weight: 750;
+
+    text-decoration: none;
+
+}
+
+
+.platform-developer-app .pdev-stat-link:hover {
+
+    text-decoration: underline;
+
+}
+
+
+/* ============================================================
+   10. GRID LAYOUTS
+============================================================ */
+
+.platform-developer-app .pdev-grid-2 {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 13px;
+
+}
+
+
+.platform-developer-app .pdev-grid-3 {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 13px;
+
+}
+
+
+.platform-developer-app .pdev-grid-main-side {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.6fr)
+        minmax(270px, .8fr);
+
+    gap: 14px;
+
+    align-items: start;
+
+}
+
+
+/* ============================================================
+   11. PANELS
+============================================================ */
+
+.platform-developer-app .pdev-panel {
+
+    min-width: 0;
+
+    overflow: hidden;
+
+    border: 1px solid var(--pd-border);
+
+    border-radius: 11px;
+
+    background: #FFFFFF;
+
+    box-shadow: var(--pd-shadow);
+
+}
+
+
+.platform-developer-app .pdev-panel-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 15px 16px;
+
+    border-bottom: 1px solid var(--pd-border);
+
+}
+
+
+.platform-developer-app .pdev-panel-header h3 {
+
+    margin: 0;
+
+    color: var(--pd-navy);
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+}
+
+
+.platform-developer-app .pdev-panel-header p {
+
+    margin: 4px 0 0;
+
+    color: var(--pd-muted);
+
+    font-size: 9px;
+
+    line-height: 1.5;
+
+}
+
+
+.platform-developer-app .pdev-panel-body {
+
+    padding: 16px;
+
+}
+
+
+.platform-developer-app .pdev-panel-footer {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    padding: 12px 16px;
+
+    border-top: 1px solid var(--pd-border);
+
+    background: #FAFCFE;
+
+}
+
+
+/* ============================================================
+   12. BUTTONS
+============================================================ */
+
+.platform-developer-app .pdev-btn {
+
+    display: inline-flex;
+
+    min-height: 36px;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    padding: 8px 12px;
+
+    border: 1px solid transparent;
+
+    border-radius: 8px;
+
+    font-size: 10px;
+
+    font-weight: 750;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition: .15s ease;
+
+}
+
+
+.platform-developer-app .pdev-btn-primary {
+
+    border-color: var(--pd-teal);
+
+    background: var(--pd-teal);
+
+    color: #FFFFFF;
+
+}
+
+
+.platform-developer-app .pdev-btn-primary:hover {
+
+    border-color: #115E59;
+
+    background: #115E59;
+
+    color: #FFFFFF;
+
+}
+
+
+.platform-developer-app .pdev-btn-secondary {
+
+    border-color: var(--pd-border);
+
+    background: #FFFFFF;
+
+    color: #475569;
+
+}
+
+
+.platform-developer-app .pdev-btn-secondary:hover {
+
+    background: #F1F5F9;
+
+    color: var(--pd-navy);
+
+}
+
+
+.platform-developer-app .pdev-btn-danger {
+
+    border-color: #FECACA;
+
+    background: #FEF2F2;
+
+    color: #B91C1C;
+
+}
+
+
+.platform-developer-app .pdev-btn-link {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    padding: 5px 0;
+
+    border: 0;
+
+    background: transparent;
+
+    color: var(--pd-teal);
+
+    font-size: 10px;
+
+    font-weight: 750;
+
+    text-decoration: none;
+
+}
+
+
+.platform-developer-app .pdev-btn-link:hover {
+
+    text-decoration: underline;
+
+}
+
+
+.platform-developer-app .pdev-btn:disabled {
+
+    opacity: .5;
+
+    cursor: not-allowed;
+
+}
+
+
+.platform-developer-app .pdev-btn:focus-visible {
+
+    outline: 3px solid rgba(15, 118, 110, .2);
+
+    outline-offset: 2px;
+
+}
+
+
+/* ============================================================
+   13. BADGES
+============================================================ */
+
+.platform-developer-app .pdev-badge {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 5px;
+
+    padding: 5px 9px;
+
+    border-radius: 20px;
+
+    font-size: 8px;
+
+    font-weight: 800;
+
+    line-height: 1.4;
+
+    white-space: nowrap;
+
+}
+
+
+.platform-developer-app .pdev-badge-success {
+    background: #DCFCE7;
+    color: #166534;
+}
+
+
+.platform-developer-app .pdev-badge-warning {
+    background: #FFF7ED;
+    color: #9A3412;
+}
+
+
+.platform-developer-app .pdev-badge-danger {
+    background: #FEE2E2;
+    color: #991B1B;
+}
+
+
+.platform-developer-app .pdev-badge-info {
+    background: #DBEAFE;
+    color: #1D4ED8;
+}
+
+
+.platform-developer-app .pdev-badge-purple {
+    background: #F3E8FF;
+    color: #6B21A8;
+}
+
+
+.platform-developer-app .pdev-badge-neutral {
+    background: #F1F5F9;
+    color: #64748B;
+}
+
+
+/* ============================================================
+   14. TABLES
+============================================================ */
+
+.platform-developer-app .pdev-table-wrap {
+
+    width: 100%;
+
+    overflow-x: auto;
+
+}
+
+
+.platform-developer-app .pdev-table {
+
+    width: 100%;
+
+    min-width: 720px;
+
+    margin: 0;
+
+    border-collapse: collapse;
+
+    background: #FFFFFF;
+
+}
+
+
+.platform-developer-app .pdev-table th {
+
+    padding: 12px 13px;
+
+    border-bottom: 1px solid var(--pd-border);
+
+    background: #F8FAFC;
+
+    color: #64748B;
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    text-align: left;
+
+    white-space: nowrap;
+
+}
+
+
+.platform-developer-app .pdev-table td {
+
+    padding: 13px;
+
+    border-bottom: 1px solid #F1F5F9;
+
+    color: #475569;
+
+    font-size: 10px;
+
+    vertical-align: middle;
+
+}
+
+
+.platform-developer-app .pdev-table tbody tr:last-child td {
+
+    border-bottom: 0;
+
+}
+
+
+.platform-developer-app .pdev-table tbody tr:hover {
+
+    background: #FAFCFE;
+
+}
+
+
+.platform-developer-app .pdev-table tbody tr[hidden] {
+
+    display: none !important;
+
+}
+
+
+.platform-developer-app .pdev-code {
+
+    display: inline-flex;
+
+    padding: 5px 8px;
+
+    border: 1px solid var(--pd-border);
+
+    border-radius: 6px;
+
+    background: #F8FAFC;
+
+    color: #475569;
+
+    font-family: monospace;
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+}
+
+
+.platform-developer-app .pdev-table-primary {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+
+}
+
+
+.platform-developer-app .pdev-table-primary strong {
+
+    color: var(--pd-navy);
+
+    font-size: 10px;
+
+}
+
+
+.platform-developer-app .pdev-table-primary small {
+
+    color: #94A3B8;
+
+    font-size: 9px;
+
+}
+
+
+/* ============================================================
+   15. TOOLBARS AND FIELDS
+============================================================ */
+
+.platform-developer-app .pdev-toolbar {
+
+    display: flex;
+
+    align-items: flex-end;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    padding: 13px 16px;
+
+    border-bottom: 1px solid var(--pd-border);
+
+}
+
+
+.platform-developer-app .pdev-field {
+
+    display: flex;
+
+    min-width: 0;
+
+    flex-direction: column;
+
+    gap: 6px;
+
+}
+
+
+.platform-developer-app .pdev-field label {
+
+    color: #475569;
+
+    font-size: 9px;
+
+    font-weight: 750;
+
+}
+
+
+.platform-developer-app .pdev-field .form-control,
+.platform-developer-app .pdev-field .form-select {
+
+    min-height: 38px;
+
+    padding: 8px 10px;
+
+    border: 1px solid #DCE3EB;
+
+    border-radius: 8px;
+
+    color: var(--pd-ink);
+
+    font-family: inherit;
+
+    font-size: 10px;
+
+    box-shadow: none;
+
+}
+
+
+.platform-developer-app .pdev-field .form-control:focus,
+.platform-developer-app .pdev-field .form-select:focus {
+
+    border-color: #80C5B8;
+
+    box-shadow:
+        0 0 0 3px rgba(15, 118, 110, .08);
+
+}
+
+
+.platform-developer-app .pdev-required {
+
+    color: #DC2626;
+
+}
+
+
+.platform-developer-app .pdev-field-help {
+
+    color: #94A3B8;
+
+    font-size: 9px;
+
+    line-height: 1.5;
+
+}
+
+
+/* ============================================================
+   16. FORMS
+============================================================ */
+
+.platform-developer-app .pdev-form-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 13px;
+
+}
+
+
+.platform-developer-app .pdev-form-actions {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    flex-wrap: wrap;
+
+    gap: 9px;
+
+    padding-top: 13px;
+
+    margin-top: 13px;
+
+    border-top: 1px solid var(--pd-border);
+
+}
+
+
+.platform-developer-app .pdev-form-section {
+
+    padding: 16px;
+
+    border: 1px solid var(--pd-border);
+
+    border-radius: 10px;
+
+    background: #FFFFFF;
+
+}
+
+
+.platform-developer-app .pdev-form-section h3 {
+
+    margin: 0 0 5px;
+
+    color: var(--pd-navy);
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+}
+
+
+.platform-developer-app .pdev-form-section > p {
+
+    margin: 0 0 14px;
+
+    color: var(--pd-muted);
+
+    font-size: 9px;
+
+    line-height: 1.55;
+
+}
+
+
+/* ============================================================
+   17. DETAIL GRID
+============================================================ */
+
+.platform-developer-app .pdev-detail-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+
+}
+
+
+.platform-developer-app .pdev-detail-item {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 5px;
+
+    padding: 11px;
+
+    border: 1px solid #E8EDF3;
+
+    border-radius: 8px;
+
+    background: #FAFCFE;
+
+}
+
+
+.platform-developer-app .pdev-detail-item span {
+
+    color: #94A3B8;
+
+    font-size: 8px;
+
+    font-weight: 800;
+
+    letter-spacing: .4px;
+
+}
+
+
+.platform-developer-app .pdev-detail-item strong {
+
+    color: var(--pd-navy);
+
+    font-size: 10px;
+
+    font-weight: 750;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* ============================================================
+   18. TIMELINE
+============================================================ */
+
+.platform-developer-app .pdev-timeline {
+
+    display: flex;
+
+    flex-direction: column;
+
+}
+
+
+.platform-developer-app .pdev-timeline-item {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 11px;
+
+    padding: 11px 0;
+
+}
+
+
+.platform-developer-app .pdev-timeline-item:not(:last-child)::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 32px;
+
+    bottom: -5px;
+
+    left: 13px;
+
+    width: 1px;
+
+    background: #DCE5ED;
+
+}
+
+
+.platform-developer-app .pdev-timeline-dot {
+
+    position: relative;
+
+    z-index: 1;
+
+    display: grid;
+
+    width: 27px;
+    height: 27px;
+
+    flex: 0 0 27px;
+
+    place-items: center;
+
+    border-radius: 50%;
+
+    background: #E4F7F4;
+
+    color: var(--pd-teal);
+
+    font-size: 11px;
+
+}
+
+
+.platform-developer-app .pdev-timeline-content {
+
+    min-width: 0;
+
+}
+
+
+.platform-developer-app .pdev-timeline-content strong {
+
+    display: block;
+
+    color: var(--pd-navy);
+
+    font-size: 10px;
+
+}
+
+
+.platform-developer-app .pdev-timeline-content p {
+
+    margin: 4px 0;
+
+    color: var(--pd-muted);
+
+    font-size: 9px;
+
+    line-height: 1.5;
+
+}
+
+
+.platform-developer-app .pdev-timeline-content small {
+
+    color: #94A3B8;
+
+    font-size: 8px;
+
+}
+
+
+/* ============================================================
+   19. EMPTY STATES
+============================================================ */
+
+.platform-developer-app .pdev-empty {
+
+    display: flex;
+
+    min-height: 170px;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-direction: column;
+
+    gap: 9px;
+
+    padding: 25px;
+
+    color: var(--pd-muted);
+
+    text-align: center;
+
+}
+
+
+.platform-developer-app .pdev-empty-icon {
+
+    display: grid;
+
+    width: 46px;
+    height: 46px;
+
+    place-items: center;
+
+    border-radius: 50%;
+
+    background: #F1F5F9;
+
+    color: #64748B;
+
+    font-size: 20px;
+
+}
+
+
+.platform-developer-app .pdev-empty strong {
+
+    color: var(--pd-navy);
+
+    font-size: 11px;
+
+}
+
+
+.platform-developer-app .pdev-empty p {
+
+    max-width: 360px;
+
+    margin: 0;
+
+    font-size: 9px;
+
+    line-height: 1.6;
+
+}
+
+
+/* ============================================================
+   20. NOTICES
+============================================================ */
+
+.platform-developer-app .pdev-notice {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 9px;
+
+    padding: 12px;
+
+    border: 1px solid var(--pd-border);
+
+    border-radius: 9px;
+
+    background: #F8FAFC;
+
+    color: #475569;
+
+    font-size: 9px;
+
+    line-height: 1.6;
+
+}
+
+
+.platform-developer-app .pdev-notice.info {
+
+    border-color: #BFDBFE;
+
+    background: #EFF6FF;
+
+    color: #1E40AF;
+
+}
+
+
+.platform-developer-app .pdev-notice.warning {
+
+    border-color: #FDE2B8;
+
+    background: #FFFBEB;
+
+    color: #92400E;
+
+}
+
+
+.platform-developer-app .pdev-notice.success {
+
+    border-color: #BBF7D0;
+
+    background: #F0FDF4;
+
+    color: #166534;
+
+}
+
+
+.platform-developer-app .pdev-notice.danger {
+
+    border-color: #FECACA;
+
+    background: #FEF2F2;
+
+    color: #991B1B;
+
+}
+
+
+/* ============================================================
+   21. PAGINATION
+============================================================ */
+
+.platform-developer-app .pdev-pagination-info {
+
+    color: var(--pd-muted);
+
+    font-size: 9px;
+
+}
+
+
+.platform-developer-app .pdev-pagination-controls {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+}
+
+
+.platform-developer-app .pdev-page-button {
+
+    display: grid;
+
+    min-width: 30px;
+
+    height: 30px;
+
+    place-items: center;
+
+    padding: 0 7px;
+
+    border: 1px solid var(--pd-border);
+
+    border-radius: 7px;
+
+    background: #FFFFFF;
+
+    color: #475569;
+
+    font-size: 9px;
+
+    font-weight: 750;
+
+    cursor: pointer;
+
+}
+
+
+.platform-developer-app .pdev-page-button.active {
+
+    border-color: var(--pd-teal);
+
+    background: var(--pd-teal);
+
+    color: #FFFFFF;
+
+}
+
+
+.platform-developer-app .pdev-page-button:disabled {
+
+    opacity: .4;
+
+    cursor: not-allowed;
+
+}
+
+
+/* ============================================================
+   22. ACTIVITY AND SETTING ROWS
+============================================================ */
+
+.platform-developer-app .pdev-list-row {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 12px 0;
+
+    border-bottom: 1px solid #F1F5F9;
+
+}
+
+
+.platform-developer-app .pdev-list-row:last-child {
+
+    border-bottom: 0;
+
+}
+
+
+.platform-developer-app .pdev-list-main {
+
+    display: flex;
+
+    flex: 1;
+
+    min-width: 0;
+
+    flex-direction: column;
+
+    gap: 4px;
+
+}
+
+
+.platform-developer-app .pdev-list-main strong {
+
+    color: var(--pd-navy);
+
+    font-size: 10px;
+
+}
+
+
+.platform-developer-app .pdev-list-main small {
+
+    color: var(--pd-muted);
+
+    font-size: 9px;
+
+    line-height: 1.5;
+
+}
+
+
+/* ============================================================
+   23. TOAST
+============================================================ */
+
+.platform-developer-app .pdev-toast {
+
+    position: fixed;
+
+    right: 22px;
+
+    bottom: 22px;
+
+    z-index: 2000;
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 10px;
+
+    width: min(390px, calc(100% - 30px));
+
+    padding: 13px 15px;
+
+    border: 1px solid #CDE9E4;
+
+    border-radius: 10px;
+
+    background: #FFFFFF;
+
+    color: var(--pd-navy);
+
+    box-shadow:
+        0 12px 35px rgba(15, 35, 55, .15);
+
+    font-size: 10px;
+
+    line-height: 1.6;
+
+}
+
+
+.platform-developer-app .pdev-toast[hidden] {
+
+    display: none !important;
+
+}
+
+
+.platform-developer-app .pdev-toast i {
+
+    color: var(--pd-teal);
+
+    font-size: 16px;
+
+}
+
+
+/* ============================================================
+   24. MODALS
+============================================================ */
+
+.platform-developer-app .pdev-modal .modal-content {
+
+    overflow: hidden;
+
+    border: 1px solid var(--pd-border);
+
+    border-radius: 13px;
+
+    background: #FFFFFF;
+
+    box-shadow:
+        0 18px 50px rgba(15, 35, 55, .18);
+
+}
+
+
+.platform-developer-app .pdev-modal .modal-header {
+
+    padding: 17px 20px;
+
+    border-bottom: 1px solid var(--pd-border);
+
+}
+
+
+.platform-developer-app .pdev-modal .modal-title {
+
+    color: var(--pd-navy);
+
+    font-size: 15px;
+
+    font-weight: 800;
+
+}
+
+
+.platform-developer-app .pdev-modal .modal-body {
+
+    padding: 19px 20px;
+
+}
+
+
+/* ============================================================
+   25. FOOTER
+============================================================ */
+
+.platform-developer-app .pdev-footer {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    padding: 14px 24px;
+
+    border-top: 1px solid var(--pd-border);
+
+    background: #FFFFFF;
+
+    color: var(--pd-muted);
+
+    font-size: 9px;
+
+}
+
+
+.platform-developer-app .pdev-footer-note {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 7px;
+
+    margin: 0;
+
+    color: #94A3B8;
+
+    font-size: 9px;
+
+    line-height: 1.6;
+
+}
+
+
+.platform-developer-app .pdev-footer-note i {
+
+    color: var(--pd-teal);
+
+}
+
+
+/* ============================================================
+   26. GLOBAL SEARCH VISIBILITY
+============================================================ */
+
+.platform-developer-app [data-pdev-searchable][hidden],
+.platform-developer-app [data-pdev-section][hidden] {
+
+    display: none !important;
+
+}
+
+
+/* ============================================================
+   27. ACCESSIBILITY
+============================================================ */
+
+.platform-developer-app :focus-visible {
+
+    outline: 3px solid rgba(15, 118, 110, .2);
+
+    outline-offset: 2px;
+
+}
+
+
+.platform-developer-app .pdev-panel,
+.platform-developer-app .pdev-stat-card {
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* ============================================================
+   28. TABLET
+============================================================ */
+
+@media (max-width: 1100px) {
+
+    .platform-developer-app .pdev-stat-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+    .platform-developer-app .pdev-grid-3 {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+}
+
+
+/* ============================================================
+   29. MOBILE AND TABLET
+============================================================ */
+
+@media (max-width: 900px) {
+
+    .platform-developer-app .pdev-content {
+
+        padding: 16px;
+
+    }
+
+    .platform-developer-app .pdev-grid-main-side {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .platform-developer-app .pdev-topbar {
+
+        flex-wrap: wrap;
+
+        padding: 10px 14px;
+
+    }
+
+    .platform-developer-app .pdev-topbar-tools {
+
+        width: 100%;
+
+        order: 3;
+
+    }
+
+    .platform-developer-app .pdev-search-box {
+
+        flex: 1;
+
+        width: auto;
+
+    }
+
+}
+
+
+/* ============================================================
+   30. SMALL MOBILE
+============================================================ */
+
+@media (max-width: 650px) {
+
+    .platform-developer-app .pdev-content {
+
+        padding: 14px 12px;
+
+    }
+
+    .platform-developer-app .pdev-page-header {
+
+        padding: 16px;
+
+    }
+
+    .platform-developer-app .pdev-page-title {
+
+        font-size: 22px;
+
+    }
+
+    .platform-developer-app .pdev-header-icon {
+
+        width: 46px;
+        height: 46px;
+
+        flex-basis: 46px;
+
+        font-size: 21px;
+
+    }
+
+    .platform-developer-app .pdev-grid-2,
+    .platform-developer-app .pdev-grid-3 {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .platform-developer-app .pdev-form-grid,
+    .platform-developer-app .pdev-detail-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .platform-developer-app .pdev-toolbar {
+
+        align-items: stretch;
+
+        flex-direction: column;
+
+    }
+
+    .platform-developer-app .pdev-toolbar > * {
+
+        width: 100%;
+
+    }
+
+    .platform-developer-app .pdev-footer {
+
+        padding: 13px;
+
+    }
+
+}
+
+
+/* ============================================================
+   31. VERY SMALL PHONES
+============================================================ */
+
+@media (max-width: 480px) {
+
+    .platform-developer-app .pdev-stat-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .platform-developer-app .pdev-stat-card {
+
+        min-height: 125px;
+
+    }
+
+    .platform-developer-app .pdev-profile-label {
+
+        display: none;
+
+    }
+
+    .platform-developer-app .pdev-page-header-icon {
+
+        width: 40px;
+        height: 40px;
+
+        flex-basis: 40px;
+
+        font-size: 18px;
+
+    }
+
+}
+
+
+/* ============================================================
+   32. REDUCED MOTION
+============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .platform-developer-app *,
+    .platform-developer-app *::before,
+    .platform-developer-app *::after {
+
+        animation-duration: .01ms !important;
+
+        animation-iteration-count: 1 !important;
+
+        transition-duration: .01ms !important;
+
+        scroll-behavior: auto !important;
+
+    }
+
+}
+
+/* Live developer records and forms. */
+
+.platform-developer-app #devStatus { margin: 0; color: var(--pd-muted); font-size: .875rem; }
+.platform-developer-app #devLive, .platform-developer-app #devLive > section { display: grid; min-width: 0; gap: 1rem; }
+.platform-developer-app #devLive > section { margin-bottom: 1rem; }
+.platform-developer-app #devLive h2 { font-size: 1.2rem; font-weight: 750; margin: 0; }
+.platform-developer-app #devLive h3 { font-size: 1rem; font-weight: 700; margin-bottom: .6rem; }
+.platform-developer-app #devLive section { min-width: 0; overflow-wrap: anywhere; }
+.platform-developer-app #devLive section article + article { border-top: 1px solid var(--pd-border); margin-top: .8rem; padding-top: .8rem; }
+.platform-developer-app #devLive section dl { display: grid; grid-template-columns: minmax(7rem, 1fr) minmax(0, 3fr); gap: .3rem .8rem; font-size: .875rem; margin: .5rem 0; }
+.platform-developer-app #devLive section dt { color: var(--pd-muted); }
+.platform-developer-app #devLive section dd { margin: 0; min-width: 0; }
+.platform-developer-app #devLive details { padding: .65rem; border: 1px solid var(--pd-border); background: white; border-radius: .5rem; }
+.platform-developer-app #devLive form { display: grid; gap: .75rem; padding-top: .7rem; }
+.platform-developer-app #devLive form label { display: grid; gap: .3rem; font-size: .85rem; font-weight: 600; }
+.platform-developer-app #devLive :is(input,select):not([type=checkbox]) { width: 100%; min-width: 0; border: 1px solid var(--pd-border); border-radius: .5rem; padding: .45rem; }
+.platform-developer-app #devLive button { padding: .4rem .7rem; border: 1px solid var(--pd-border); border-radius: .5rem; background: white; color: var(--pd-navy); }
+.platform-developer-app #devLive button:disabled { opacity: .5; }
+.platform-developer-app #devLive nav { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+@media (max-width: 650px) {
+    .platform-developer-app #devLive section dl { grid-template-columns: 1fr; }
+    .platform-developer-app #devLive section dd { margin-bottom: .45rem; }
+}
+
+@media (min-width: 901px) {
+    html:has(.platform-developer-app) { scrollbar-gutter: stable; }
+}

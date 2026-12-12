@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: gabayaral-s62
+    runtime: python
+    plan: free
+    buildCommand: bash build.sh
+    startCommand: cd backend && python -m waitress --listen=0.0.0.0:$PORT --url-scheme=https config.wsgi:application
+    healthCheckPath: /api/health/ready/
+    autoDeployTrigger: "off"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.15.2
+      - key: GABAYARAL_ENVIRONMENT
+        value: PRODUCTION
+      - key: GABAYARAL_HOSTED_FRONTEND
+        value: "true"
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: GABAYARAL_FROM_EMAIL
+        sync: false
