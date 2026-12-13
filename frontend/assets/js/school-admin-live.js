@@ -898,11 +898,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
         }
 
-        const [grades, sections] = await Promise.all([
+        const [grades, sections, bulletins, inbox] = await Promise.all([
 
             get("/api/academics/management/grade-levels/?status=ARCHIVED"),
 
-            get("/api/academics/management/sections/?status=ARCHIVED")
+            get("/api/academics/management/sections/?status=ARCHIVED"),
+            get("/api/communications/school-admin/bulletins/"),
+            get("/api/communications/school-admin/notifications/")
 
         ]);
 
@@ -916,10 +918,6 @@ document.addEventListener("DOMContentLoaded", () => {
             sections.total_records
         );
 
-        const [bulletins,inbox] = await Promise.all([
-            get("/api/communications/school-admin/bulletins/"),
-            get("/api/communications/school-admin/notifications/")
-        ]);
         const feed=$("gaBulletins");
         feed.replaceChildren();
         if(!bulletins.announcements.length) feed.textContent="No school announcements.";

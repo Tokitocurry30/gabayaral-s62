@@ -1,6 +1,7 @@
 from pathlib import Path
 import os
 from django.conf import settings
+from django.views.decorators.gzip import gzip_page
 from django.http import FileResponse, Http404
 from django.views.decorators.http import require_safe
 from django.urls import path
@@ -26,6 +27,8 @@ def public_frontend(request, filename="index.html"):
     except (OSError, RuntimeError):
         raise Http404
     content_type = {".ico": "image/x-icon", ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8"}[target.suffix]
+    if target.suffix in {".css", ".js"}:
+        return public_asset(request, stream, content_type)
     response = FileResponse(stream, content_type=content_type)
     response["Cache-Control"] = "no-store"
     response["X-Content-Type-Options"] = "nosniff"
@@ -41,6 +44,16 @@ def public_frontend(request, filename="index.html"):
             "object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
         )
     return response
+
+@gzip_page
+def public_asset(request, stream, content_type):
+    # Only allowlisted public CSS and JS can use the browser cache.
+    response = FileResponse(stream, content_type=content_type)
+    response["Cache-Control"] = "public, max-age=120"
+    response["X-Content-Type-Options"] = "nosniff"
+    response["Referrer-Policy"] = "no-referrer"
+    return response
+
 
 urlpatterns = [path("", public_frontend, name="frontend_home")] + [
     path(name, public_frontend, {"filename": name}) for name in PUBLIC_FILES

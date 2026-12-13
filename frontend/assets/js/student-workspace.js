@@ -205,10 +205,13 @@
         });
         list("Attempt history",history.attempts,(p,r)=>card(p,r.title||r.quiz_title,{Attempt:r.attempt_number,Status:r.status,Submitted:dates(r.submitted_at),Score:r.score}));
     }
-    async function render() {
+    function dashboardData() {
+        return Promise.all([request("/api/dashboard/student/"), request(communications+"student/bulletins/")]);
+    }
+    async function render(initialDashboard) {
         workspace.replaceChildren();
         if (page==="dashboard") {
-            const [d,school] = await Promise.all([request("/api/dashboard/student/"),request(communications+"student/bulletins/")]);
+            const [d,school] = initialDashboard || await dashboardData();
             d.recent_announcements = [...school.announcements,...d.recent_announcements]
                 .sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at)).slice(0,5);
             content.querySelector("h1").textContent="Good day, "+(d.user.name || "Student")+"!";
@@ -321,7 +324,11 @@
         schoolId=me.active_school_id;
         privateUploadsAvailable=me.private_uploads_available !== false;
         if (!Number.isInteger(schoolId)) throw Error("Select your school workspace first.");
-        const [d,access]=await Promise.all([request(profile),request("/api/accessibility/student/preferences/")]);
+        const [d, access, dashboard] = await Promise.all([
+            request(profile),
+            request("/api/accessibility/student/preferences/"),
+            page === "dashboard" ? dashboardData() : null
+        ]);
         document.documentElement.style.fontSize=access.preferences.text_size+"%";
         document.querySelector(".student-school-label span").textContent=d.school.name;
         document.querySelector(".student-profile-menu-header strong").textContent=d.user.full_name||d.user.email;
@@ -334,6 +341,6 @@
         document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!menu.hidden){close();toggle.focus();}});
         document.addEventListener("click",e=>{if(!e.target.closest("#studentProfileWrapper"))close();});
         document.querySelector("#studentLogout").onclick=async ()=>{try { await GabayAPI.logout();location.replace("/pages/auth/login.html"); } catch(e){status.textContent=e.message;}};
-        await render(); status.textContent=d.school.name;
+        await render(dashboard); status.textContent=d.school.name;
     } catch(error) { status.textContent=error.message; }
 })();

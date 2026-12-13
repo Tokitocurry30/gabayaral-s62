@@ -265,6 +265,8 @@ if GABAYARAL_ENVIRONMENT in {"STAGING", "PRODUCTION"} and os.getenv("DATABASE_UR
                                 PASSWORD=params.pop("password"), HOST=params.pop("host"),
                                 PORT=params.pop("port", "5432"), OPTIONS=params)
     DATABASES["default"]["OPTIONS"].setdefault("sslmode", "require")
+    # Reuse a connection per WSGI worker thread and reconnect after idle disconnects.
+    DATABASES["default"].update(CONN_MAX_AGE=60, CONN_HEALTH_CHECKS=True)
 
 if GABAYARAL_HOSTED_FRONTEND and os.getenv("RENDER_EXTERNAL_HOSTNAME"):
     render_host = os.environ["RENDER_EXTERNAL_HOSTNAME"].lower()

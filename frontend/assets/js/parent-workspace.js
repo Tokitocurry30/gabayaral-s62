@@ -118,10 +118,12 @@
             return;
         }
         if (page==="notifications" || page==="dashboard") {
-            const notifications = await GabayAPI.notificationDirectory(family+"notifications/", schoolId);
+            const [notifications, bulletins] = await Promise.all([
+                GabayAPI.notificationDirectory(family+"notifications/", schoolId),
+                api(family+"bulletins/")
+            ]);
             inbox(notifications,page==="notifications");
             if (summary) {
-                const bulletins = await api(family+"bulletins/");
                 notices(bulletins);
                 const stats = [
                     ["Linked children", children.length, "people", "blue"],
@@ -141,7 +143,7 @@
                     node(card, "strong", count).className = "parent-stat-number";
                 }
             }
-            if (page==="notifications") { notices(await api(family+"bulletins/")); return; }
+            if (page==="notifications") { notices(bulletins); return; }
         }
         if (page==="announcements") notices(await api(family+"bulletins/"));
         if (page==="dashboard" || page==="children") showChildren();
