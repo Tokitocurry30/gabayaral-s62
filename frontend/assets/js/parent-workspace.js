@@ -17,7 +17,9 @@
     function filterRecords() {
         const query = search.value.trim().toLowerCase();
         for (const record of main.querySelectorAll("article")) {
-            record.hidden = !record.textContent.toLowerCase().includes(query);
+            const filter = record.closest("section").querySelector("select[data-status]");
+            const matches = !filter?.value || filter.value === record.dataset.status;
+            record.hidden = !matches || !record.textContent.toLowerCase().includes(query);
         }
     }
     search?.addEventListener("input", filterRecords);
@@ -44,7 +46,29 @@
     function list(title, records, display) {
         const section = panel(title);
         if (!records.length) node(section,"p","No records to display.");
-        records.forEach(record => display(section,record));
+        const states = new Set();
+        for (const record of records) {
+            display(section, record);
+            const row = section.lastElementChild;
+            let state;
+            if (typeof record.is_read === "boolean") state = record.is_read ? "Read" : "Unread";
+            else if (record.acknowledgment_pending) state = "Awaiting acknowledgment";
+            else if (record.acknowledged_at) state = "Acknowledged";
+            else state = record.status;
+            if (state && row?.tagName === "ARTICLE") {
+                row.dataset.status = state;
+                states.add(state);
+            }
+        }
+        if (states.size && page !== "dashboard" && search) {
+            const label = node(section, "label", "Status");
+            const select = node(label, "select");
+            select.dataset.status = "";
+            select.add(new Option("All statuses", ""));
+            for (const state of states) select.add(new Option(state, state));
+            select.onchange = filterRecords;
+            section.querySelector("header").after(label);
+        }
         return section;
     }
     function item(section,title,fields) {
@@ -145,29 +169,29 @@
                 api(family+"bulletins/")
             ]);
             inbox(notifications,page==="notifications");
-            if (summary) {
-                notices(bulletins);
-                const stats = [
-                    ["Linked children", children.length, "people", "blue"],
-                    ["Unread notifications", notifications.unread_count, "bell", "amber"],
-                    ["School announcements", bulletins.announcements.length, "megaphone", "teal"]
-                ];
-                for (const [label, count, symbol, color] of stats) {
-                    const card = node(summary, "article");
-                    card.className = "parent-stat-card";
-                    const top = node(card, "div");
-                    top.className = "parent-stat-top";
-                    const icon = node(top, "span");
-                    icon.className = "parent-stat-icon " + color;
-                    icon.setAttribute("aria-hidden", "true");
-                    node(icon, "i").className = "bi bi-" + symbol;
-                    node(top, "span", label).className = "parent-stat-label";
-                    node(card, "strong", count).className = "parent-stat-number";
-                }
+            notices(bulletins);
+            if (page === "notifications") {
+                LearningViews.summary(main, [
+                    ["Notifications", notifications.notifications.length, "bell"],
+                    ["Unread", notifications.unread_count, "envelope"],
+                    ["Read", notifications.notifications.filter(r => r.is_read).length, "envelope-open"]
+                ]);
+                return;
             }
-            if (page==="notifications") { notices(bulletins); return; }
+            LearningViews.summary(summary, [
+                ["Linked children", children.length, "people"],
+                ["Unread notifications", notifications.unread_count, "bell"],
+                ["School announcements", bulletins.announcements.length, "megaphone"]
+            ]);
         }
         if (page==="announcements") notices(await api(family+"bulletins/"));
+        if (page==="children") {
+            LearningViews.summary(main, [
+                ["Linked children", children.length, "people"],
+                ["Grade levels", new Set(children.map(c => c.grade_level).filter(Boolean)).size, "layers"],
+                ["Sections", new Set(children.map(c => c.section).filter(Boolean)).size, "grid"]
+            ]);
+        }
         if (page==="dashboard" || page==="children") showChildren();
         if (!selected) {node(main,"p","Academic records become available after the school verifies a connection.");return;}
         if (page==="children" || page==="child-progress") {
@@ -176,12 +200,26 @@
         }
         if (page==="dashboard" || page==="child-progress") {
             const [tasks,grades]=await Promise.all([api(childUrl+"activities/"),api(childUrl+"grades/")]);
+            if (page === "child-progress") {
+                LearningViews.summary(main, [
+                    ["Activities", tasks.activities.length, "journal-text"],
+                    ["Released grades", grades.grades.filter(r => r.grade_released).length, "award"],
+                    ["Feedback", grades.grades.filter(r => r.feedback_released).length, "chat-left-text"]
+                ]);
+            }
             list("Academic activities",tasks.activities,(p,r)=>item(p,r.title,{Subject:r.subject,Status:r.status,Due:date(r.due_at)}));
             list("Released grades and feedback",grades.grades,(p,r)=>item(p,r.title,{Subject:r.subject,Grade:r.grade_released?r.score+" / "+r.max_score:null,Feedback:r.feedback_released?r.feedback:null}));
         }
         if (["announcements","dashboard","acknowledgments"].includes(page)) {
             const data=await api(childUrl+"announcements/");
             const rows=page==="acknowledgments"?data.announcements.filter(r=>r.requires_parent_acknowledgment):data.announcements;
+            if (page !== "dashboard") {
+                LearningViews.summary(main, [
+                    ["Child announcements", rows.length, "megaphone"],
+                    ["Awaiting acknowledgment", rows.filter(r => r.acknowledgment_pending).length, "clock"],
+                    ["Acknowledged", rows.filter(r => r.acknowledged_at).length, "check2-circle"]
+                ]);
+            }
             list("Child announcements",rows,(p,r)=>{
                 const row=item(p,r.title,{Message:r.content,Published:date(r.published_at),Acknowledged:date(r.acknowledged_at)});
                 if (r.acknowledgment_pending) action(row,"Acknowledge",()=>post(childUrl+"announcements/"+r.version_id+"/acknowledge/"),"Acknowledgment received.");
@@ -199,6 +237,7 @@
             const [year,n]=month.value.split("-").map(Number);
             const end=new Date(year,n,0).getDate();
             const d=await api(childUrl+"calendar/?"+new URLSearchParams({start:month.value+"-01",end:month.value+"-"+end}));
+            LearningViews.calendar(controls, month.value, d.events);
             list("Academic calendar",d.events,(p,r)=>item(p,r.title,{Subject:r.subject,Type:r.type,Starts:date(r.starts_at)}));
         }
     }

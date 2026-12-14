@@ -4644,3 +4644,45 @@ html[data-student-ea-motion="reduced"] .student-app *, html[data-student-ea-moti
 #studentWorkspace input {
     max-width: 100%;
 }
+
+.student-app .student-calendar-view-content {
+    margin-top: 1rem;
+    max-width: 100%;
+    overflow-x: auto;
+}
+.student-app .student-calendar-event-label {
+    background: #e7f1ff;
+    color: #19458c;
+    padding: 4px 6px;
+    border-radius: 5px;
+    font-size: .78rem;
+    overflow-wrap: anywhere;
+}
+@media (min-width: 992px) {
+    #studentWorkspace .student-stats-grid:has(> :nth-child(3):last-child) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 992px) {
+    .student-content[data-page]:not([data-page="dashboard"]) #studentWorkspace {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .student-content:is([data-page="my-offerings"],[data-page="settings"]) #studentWorkspace {
+        grid-template-columns: minmax(0, 1.5fr) minmax(290px, 1fr);
+        align-items: start;
+    }
+    .student-content[data-page] #studentWorkspace .student-stats-grid:has(> :nth-child(4):last-child) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+#studentWorkspace .student-data-table { font-size: .83rem; }
+#studentWorkspace .student-data-table th { font-size: .77rem; }
+#studentWorkspace .student-data-table summary { color: var(--teal); font-weight: 650; }
+#studentWorkspace .student-data-table details[open] { min-width: min(19rem, 62vw); }
+#studentWorkspace .student-table-wrap { margin-top: .8rem; }
+#studentWorkspace .student-panel > p:only-of-type {
+    color: var(--muted);
+    padding-block: 1rem;
+}

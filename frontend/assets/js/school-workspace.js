@@ -233,8 +233,20 @@
         if(page==="school-setup")return setup();
         if(page==="school-profile"){
             const r=await api(admin+"profile/"),p=panel("School information");
-            el(p,"p",r.code+" · "+(r.is_active?"Active":"Inactive"));
+            const preview = el(main, "aside");
+            preview.className = "sa-school-preview";
+            const logo = el(preview, "div");
+            logo.className = "sa-logo-preview";
+            el(logo, "i").className = "bi bi-building";
+            const heading = el(preview, "h2", r.name);
+            for (const [label, value] of [["School code", r.code], ["Status", r.is_active ? "Active" : "Inactive"]]) {
+                const detail = el(preview, "div");
+                detail.className = "sa-profile-detail";
+                el(detail, "span", label);
+                el(detail, "strong", value);
+            }
             const name=input(p,"School name","text",r.name);
+            name.oninput = () => { heading.textContent = name.value.trim() || r.name; };
             button(p,"Save school name",()=>saved(()=>api(admin+"profile/",{method:"PATCH",body:{name:name.value}}),"School profile saved."));
         } else if(page==="archives"){
             const groups=await Promise.all(resources.map(kind=>records(kind,"ARCHIVED")));
@@ -251,6 +263,11 @@
             });
         } else if(page==="deactivation-request"){
             const url="/api/platform/school/workspace-requests/",data=await api(url);
+            summary("deactivation", {
+                Requests: data.requests.length,
+                Pending: data.requests.filter(r => r.status === "PENDING").length,
+                Approved: data.requests.filter(r => r.status === "APPROVED").length
+            });
             directory("Request history",data.requests,r=>[r.status,r.reason,r.created_at].filter(Boolean).join(" · "));
             const box=panel("Request platform review"),reason=input(box,"Reason for deactivation");
             button(box,"Submit for review",()=>saved(()=>post(url,{reason:reason.value}),"Request submitted for review."));

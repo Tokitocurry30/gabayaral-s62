@@ -414,7 +414,11 @@ def guarded_teacher_page(request, filename):
 urlpatterns += [path("pages/school-admin/" + filename, guarded_school_page, {"filename": filename}) for filename in LIVE_SCHOOL_PAGES]
 urlpatterns += [path("pages/teacher/" + filename, guarded_teacher_page, {"filename": filename}) for filename in LIVE_TEACHER_PAGES]
 
-STUDENT_SCRIPTS = ("assets/js/live-api.js", "assets/js/layout.js", "assets/js/student-workspace.js")
+LEARNING_VIEWS = "assets/js/learning-views.js"
+PUBLIC_FILES += (LEARNING_VIEWS,)
+urlpatterns.append(path(LEARNING_VIEWS, public_frontend, {"filename": LEARNING_VIEWS}))
+
+STUDENT_SCRIPTS = ("assets/js/live-api.js", "assets/js/layout.js", LEARNING_VIEWS, "assets/js/student-workspace.js")
 STUDENT_PAGES = ("activities", "announcements", "calendar", "grade-reviews", "grades",
                  "my-offerings", "my-tasks", "notifications", "quizzes", "settings", "submissions")
 
@@ -444,7 +448,7 @@ urlpatterns += [path(f"pages/student/{page}.html", guarded_student_page, {"page"
 PUBLIC_FILES += ("assets/js/school-bulletins.js",)
 urlpatterns += [path("assets/js/school-bulletins.js", public_frontend, {"filename": "assets/js/school-bulletins.js"})]
 
-PARENT_SCRIPTS = ("assets/js/live-api.js", "assets/js/layout.js", "assets/js/parent-workspace.js")
+PARENT_SCRIPTS = ("assets/js/live-api.js", "assets/js/layout.js", LEARNING_VIEWS, "assets/js/parent-workspace.js")
 PARENT_PAGES = ("acknowledgments", "announcements", "calendar", "child-progress", "children",
                 "connections", "notifications", "settings")
 

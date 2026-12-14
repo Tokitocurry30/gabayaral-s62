@@ -4797,3 +4797,30 @@ html[data-parent-ea-motion="reduced"] .parent-app *::after {
         min-height: 64px;
     }
 }
+.parent-app .parent-calendar-view-content {
+    margin-top: 1rem;
+    max-width: 100%;
+    overflow-x: auto;
+}
+.parent-app .parent-calendar-event-label {
+    background: #e7f1ff;
+    color: #19458c;
+    padding: 4px 6px;
+    border-radius: 5px;
+    font-size: .78rem;
+    overflow-wrap: anywhere;
+}
+@media (min-width: 992px) {
+    #guardianContent .parent-stats-grid:has(> :nth-child(3):last-child) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+#guardianSummary { display: block; }
+@media (min-width: 992px) {
+    #guardianSummary .parent-stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    body:is([data-parent-page="connections"], [data-parent-page="settings"]) #guardianContent {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+    }
+}

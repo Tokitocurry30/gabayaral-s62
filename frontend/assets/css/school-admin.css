@@ -5927,3 +5927,10 @@ html[data-ea-font="extra-large"] .app-shell {
 @media (min-width: 992px) {
     #announcementSummary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+@media (min-width: 992px) {
+    body[data-ga-page="school-profile.html"] #adminWorkspace {
+        grid-template-columns: minmax(0, 1fr) minmax(280px, .45fr);
+        align-items: start;
+    }
+}

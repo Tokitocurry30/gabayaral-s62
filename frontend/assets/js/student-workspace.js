@@ -56,7 +56,7 @@
         return field;
     }
     function filter() {
-        for (const item of workspace.querySelectorAll("article")) {
+        for (const item of workspace.querySelectorAll("article:not(details article), tr[data-record]")) {
             const selectors = item.closest("section")?.querySelectorAll("select[data-filter]") || [];
             const matchesFilters = Array.from(selectors).every(select =>
                 !select.value || select.value === item.dataset[select.dataset.filter]);
@@ -69,6 +69,31 @@
         await action();
         try { await render(); status.textContent = message; }
         catch (e) { status.textContent = message + " Refresh failed: " + e.message; }
+    }
+    function recordTable(panel, rows, display) {
+        const grades = page === "grades";
+        const wrap = element("div", null, panel);
+        wrap.className = "student-table-wrap";
+        const table = element("table", null, wrap);
+        table.className = "student-data-table";
+        const header = element("tr", null, element("thead", null, table));
+        for (const title of ["Activity", "Subject", grades ? "Score" : "Status", grades ? "Released" : "Due", "Details"]) {
+            element("th", title, header).scope = "col";
+        }
+        const body = element("tbody", null, table);
+        for (const record of rows) {
+            const row = element("tr", null, body);
+            row.dataset.record = "";
+            for (const key of ["subject", "category", "status", "type"]) row.dataset[key] = record[key] || "";
+            element("td", record.title, row);
+            element("td", record.subject, row);
+            const score = record.grade_released ? record.score + " / " + record.max_score : "Feedback only";
+            element("td", grades ? score : record.status, row);
+            element("td", dates(grades ? record.grade_released_at || record.feedback_released_at : record.due_at), row);
+            const details = element("details", null, element("td", null, row));
+            element("summary", grades ? "Grade details" : "Submission details", details);
+            display(details, record);
+        }
     }
     function list(title, rows, display) {
         const p = panel(title);
@@ -83,6 +108,10 @@
             select.add(new Option("All",""));
             values.forEach(value => select.add(new Option(value,value)));
             select.onchange=filter;
+        }
+        if (rows.length && ((page === "grades" && display === review) || (page === "submissions" && display === activity))) {
+            recordTable(p, rows, display);
+            return p;
         }
         rows.forEach(row => {
             display(p,row);
@@ -173,6 +202,12 @@
     }
     async function quizzes() {
         const [available,history,enrolled]=await Promise.all([request(academic+"quizzes/"),request(academic+"quiz-attempts/"),request("/api/academics/student/my-subjects/")]);
+        const now = Date.now();
+        LearningViews.summary(workspace, [
+            ["Published quizzes", available.quizzes.length, "journal-check"],
+            ["Upcoming", available.quizzes.filter(q => Date.parse(q.available_from) > now).length, "calendar-event"],
+            ["Attempts", history.attempts.length, "clock-history"]
+        ]);
         list("Quizzes",available.quizzes,(p,r)=>{
             const body=card(p,r.title,{Subject:r.subject,Instructions:r.instructions,Availability:r.availability,Opens:dates(r.available_from),Closes:dates(r.available_until),"Minutes":r.duration_minutes,"Attempt limit":r.max_attempts});
             const enrollment=enrolled.subjects.find(s=>s.subject_offering_id===r.subject_offering_id);
@@ -215,41 +250,57 @@
             d.recent_announcements = [...school.announcements,...d.recent_announcements]
                 .sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at)).slice(0,5);
             content.querySelector("h1").textContent="Good day, "+(d.user.name || "Student")+"!";
-            const summary=element("section",null,workspace);
-            summary.className="student-stats-grid";
-            summary.setAttribute("aria-label","Learning summary");
-            for (const [label,count] of [["Subjects",d.statistics.total_subjects],["Pending activities",d.statistics.pending_activities],["Overdue",d.statistics.overdue_activities],["Available quizzes",d.total_available_quizzes],["Upcoming quizzes",d.total_upcoming_quizzes],["Unread notifications",d.unread_notification_count]]) {
-                const stat=element("article",null,summary);
-                stat.className="student-stat-card";
-                const top = element("div", null, stat);
-                top.className = "student-stat-top";
-                const symbols = {"Subjects":"book","Pending activities":"clock","Overdue":"exclamation-circle","Available quizzes":"journal-check","Upcoming quizzes":"calendar-event","Unread notifications":"bell"};
-                const icon = element("span", null, top);
-                icon.className = "student-stat-icon blue";
-                icon.setAttribute("aria-hidden","true");
-                element("i", null, icon).className = "bi bi-" + symbols[label];
-                element("span",label,top).className="student-stat-label";
-                element("strong",count,stat).className="student-stat-number";
-            }
+            LearningViews.summary(workspace, [
+                ["Subjects", d.statistics.total_subjects, "book"],
+                ["Pending activities", d.statistics.pending_activities, "clock"],
+                ["Overdue", d.statistics.overdue_activities, "exclamation-circle"],
+                ["Available quizzes", d.total_available_quizzes, "journal-check"],
+                ["Upcoming quizzes", d.total_upcoming_quizzes, "calendar-event"],
+                ["Unread notifications", d.unread_notification_count, "bell"]
+            ]);
             subjects(d.subjects);
             for (const [title,rows] of [["Upcoming deadlines",d.upcoming_deadlines],["Upcoming quizzes",d.upcoming_quizzes],["Available quizzes",d.available_quizzes],["Revision requests",d.upcoming_revisions],["Released grades",d.recent_grades],["Announcements",d.recent_announcements],["Notifications",d.recent_notifications]]) {
                 list(title,rows,(p,r)=>card(p,r.title,{Subject:r.subject,Due:dates(r.due_at),Opens:dates(r.available_from),Score:r.score,Message:r.message}));
             }
         } else if (page==="my-offerings") {
             const d=await request("/api/academics/student/my-subjects/");
+            LearningViews.summary(workspace, [
+                ["Enrolled offerings", d.subjects.length, "book"],
+                ["Sections", new Set(d.subjects.map(r => r.section).filter(Boolean)).size, "grid"],
+                ["Teachers", new Set(d.subjects.map(r => r.teacher_name).filter(Boolean)).size, "people"]
+            ]);
             subjects(d.subjects);
             const p=panel("Join an offering"), code=input(p,"Access code");
             button(p,"Join",()=>refreshAfter(()=>post("/api/academics/student/join-code/",{access_code:code.value}),"Offering joined."));
         } else if (page==="activities" || page==="submissions") {
-            list("Published activities",(await request(academic+"activities/")).activities,activity);
+            const rows = (await request(academic+"activities/")).activities;
+            LearningViews.summary(workspace, [
+                ["Published activities", rows.length, "journal-text"],
+                ["Awaiting submission", rows.filter(r => !r.submission && !r.is_overdue).length, "calendar-event"],
+                ["Submitted", rows.filter(r => r.submission).length, "check2-circle"],
+                ["Overdue", rows.filter(r => !r.submission && r.is_overdue).length, "clock"]
+            ]);
+            list("Published activities", rows, activity);
         } else if (page==="my-tasks") {
-            list("My tasks",(await request(academic+"my-tasks/")).tasks,(p,r)=>{
+            const tasks = (await request(academic+"my-tasks/")).tasks;
+            const checked = tasks.filter(r => r.is_checked).length;
+            LearningViews.summary(workspace, [
+                ["My tasks", tasks.length, "list-task"],
+                ["Unchecked", tasks.length - checked, "square"],
+                ["Checked", checked, "check2-square"]
+            ]);
+            list("My tasks",tasks,(p,r)=>{
                 const b=card(p,r.title,{Subject:r.subject,Due:dates(r.due_at),Status:r.submission_status});
                 button(b,r.is_checked?"Uncheck task":"Check task",()=>refreshAfter(()=>post(academic+"my-tasks/"+r.activity_id+"/checklist/",{is_checked:!r.is_checked}),"Checklist updated."));
             });
         } else if (page==="quizzes") await quizzes();
         else if (page==="grades" || page==="grade-reviews") {
             const grades=(await request(academic+"my-grades/")).grades;
+            LearningViews.summary(workspace, [
+                ["Records", grades.length, "journal-text"],
+                ["Released grades", grades.filter(r => r.grade_released).length, "award"],
+                ["Released feedback", grades.filter(r => r.feedback_released).length, "chat-left-text"]
+            ]);
             list("Released grades and feedback",grades,review);
             if (page==="grades") {
                 const releases=[];
@@ -272,6 +323,7 @@
             const [year,n]=month.value.split("-").map(Number);
             const end=new Date(year,n,0).getDate();
             const data=await request(url+"?"+new URLSearchParams({start:month.value+"-01",end:month.value+"-"+end}));
+            LearningViews.calendar(period, month.value, data.events);
             list("Academic calendar",data.events,(p,r)=>card(p,r.title,{Subject:r.subject,Type:r.type,Starts:dates(r.starts_at),Ends:dates(r.ends_at),Description:r.description}));
             const p=panel("Personal event"), title=input(p,"Event title"), start=input(p,"Starts at","datetime-local");
             button(p,"Add personal event",()=>refreshAfter(()=>{
@@ -289,6 +341,11 @@
             }
             const url=communications+(page==="notifications"?"notifications/":"student/announcements/");
             const d=page==="notifications" ? await GabayAPI.notificationDirectory(url, schoolId) : await request(url);
+            LearningViews.summary(workspace, [
+                [page === "notifications" ? "Notifications" : "Class announcements", d[page].length, "bell"],
+                ["Unread", d.unread_count, "envelope"],
+                ["Read", d[page].filter(r => r.is_read).length, "envelope-open"]
+            ]);
             const p=list("Unread: "+d.unread_count,d[page],(p,r)=>{
                 const b=card(p,r.title,{Message:r.message||r.content,Published:dates(r.published_at||r.created_at),Status:r.is_read?"Read":"Unread"});
                 if (!r.is_read) button(b,"Mark read",()=>refreshAfter(()=>post(url+(r.version_id||r.id)+"/read/"),"Marked as read."));
