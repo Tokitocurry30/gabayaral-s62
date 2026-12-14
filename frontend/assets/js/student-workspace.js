@@ -21,8 +21,8 @@
     function panel(title) {
         const el = element("section", null, workspace);
         el.className = "student-panel";
-        const header = page === "dashboard" ? element("header", null, el) : el;
-        if (header !== el) header.className = "student-panel-header";
+        const header = element("header", null, el);
+        header.className = "student-panel-header";
         element("h2", title, header);
         return el;
     }

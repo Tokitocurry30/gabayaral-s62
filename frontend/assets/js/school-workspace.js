@@ -19,7 +19,9 @@
     function panel(title) {
         const box=el(main,"section");
         box.className="sa-panel";
-        el(box,"h2",title);
+        const header = el(box, "div");
+        header.className = "sa-panel-header";
+        el(header, "h2", title);
         return box;
     }
     function input(box,title,type="text",value="") {

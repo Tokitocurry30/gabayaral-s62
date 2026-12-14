@@ -3,6 +3,24 @@
     const page = document.body.dataset.parentPage;
     const main = document.querySelector("#guardianContent");
     const status = document.querySelector("#status");
+    const accountMenu = document.querySelector("#parentProfile");
+    document.addEventListener("click", event => {
+        if (!accountMenu.contains(event.target)) accountMenu.open = false;
+    });
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && accountMenu.open) {
+            accountMenu.open = false;
+            accountMenu.querySelector("summary").focus();
+        }
+    });
+    const search = document.querySelector("#parentSearch");
+    function filterRecords() {
+        const query = search.value.trim().toLowerCase();
+        for (const record of main.querySelectorAll("article")) {
+            record.hidden = !record.textContent.toLowerCase().includes(query);
+        }
+    }
+    search?.addEventListener("input", filterRecords);
     const family = "/api/communications/parent/";
     const links = "/api/guardians/parent/";
     const profileUrl = "/api/auth/parent/profile/";
@@ -18,8 +36,8 @@
     function panel(title) {
         const section = node(main,"section");
         section.className = "parent-panel";
-        const header = page === "dashboard" ? node(section, "header") : section;
-        if (header !== section) header.className = "parent-panel-header";
+        const header = node(section, "header");
+        header.className = "parent-panel-header";
         node(header,"h2",title);
         return section;
     }
@@ -102,6 +120,10 @@
         action(security,"Change password",()=>post("/api/auth/parent/change-password/",{current_password:current.value,new_password:next.value,confirm_password:confirm.value}),"Password changed.");
     }
     async function render() {
+        await renderContent();
+        if (search) filterRecords();
+    }
+    async function renderContent() {
         main.replaceChildren();
         const summary = document.querySelector("#guardianSummary");
         if (summary) summary.replaceChildren();
@@ -206,7 +228,7 @@
             const label=node(document.querySelector("#childrenSelector"),"label","Child ");
             const select=node(label,"select");
             children.forEach(c=>select.add(new Option(name(c)+" · "+c.grade_level+" · "+c.section,c.guardian_link_id)));
-            if (page === "dashboard") select.className = "form-select";
+            select.className = "form-select";
             select.value=selected.guardian_link_id;
             select.onchange=()=>{const params=new URLSearchParams(location.search);params.set("child",select.value);location.search=params;};
         }
