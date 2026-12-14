@@ -172,6 +172,62 @@
 <span>/</span>
 <strong>School setup</strong>
 </div>
-<a class="btn-ga btn-ga-outline" href="/pages/auth/login.html"><i class="bi bi-arrow-left-right"></i> Switch workspace</a>
+<div class="topbar-tools" data-school-tools>
+<div class="school-selector-wrapper" id="schoolSelectorWrapper">
+<button aria-controls="schoolSelectMenu" aria-expanded="false" aria-label="Select school workspace" class="school-select" id="schoolSelectButton" type="button">
+<span class="school-select-current">
+<i class="bi bi-bank me-1"></i>
+<span id="schoolSelectCurrentName">Loading school...</span>
+</span>
+<i class="bi bi-chevron-down school-select-chevron"></i>
+</button>
+<div aria-label="Available school workspaces" class="school-select-menu" hidden="" id="schoolSelectMenu" role="menu">
+<div class="school-select-menu-header">
+<strong>School Workspaces</strong>
+<span>Select an available workspace</span>
+</div>
+<div class="school-select-menu-footer">Only authorized School Administrator workspaces are listed.</div>
+</div>
+</div>
+<a aria-label="Open activity history and notifications" class="icon-button-ga" href="activity-history.html" title="Notifications">
+<i class="bi bi-bell"></i>
+</a>
+<div class="admin-profile-wrapper" id="adminProfileWrapper">
+<button aria-controls="adminProfileMenu" aria-expanded="false" aria-label="Administrator account menu" class="profile-button" id="adminProfileButton" type="button">
+<span class="avatar">
+<i class="bi bi-person-fill"></i>
+</span>
+<span>Administrator</span>
+<i class="bi bi-chevron-down admin-profile-chevron"></i>
+</button>
+<div aria-label="Administrator account options" class="admin-profile-menu" hidden="" id="adminProfileMenu">
+<div class="admin-profile-menu-header">
+<span class="admin-profile-menu-avatar">
+<i class="bi bi-person-fill"></i>
+</span>
+<div>
+<strong>Administrator</strong>
+<small>School Administrator</small>
+</div>
+</div>
+<div class="admin-profile-menu-divider"></div>
+<a href="school-profile.html" class="admin-profile-menu-item">
+<i class="bi bi-person-gear"></i>
+<span>Profile Settings</span>
+</a>
+<a href="easy-access.html" class="admin-profile-menu-item">
+<i class="bi bi-universal-access"></i>
+<span>EasyAccess</span>
+</a>
+<a class="admin-profile-menu-item" href="/pages/auth/login.html"><i class="bi bi-arrow-left-right"></i> Switch workspace</a>
+<div class="admin-profile-menu-divider"></div>
+<button class="admin-profile-menu-item danger" id="adminSignOutButton" type="button">
+<i class="bi bi-box-arrow-right"></i>
+<span>Sign Out</span>
+</button>
+</div>
+</div>
+</div>
+
 </header>
 <section class="main-content"><div class="page-heading"><div><h1>School Setup Wizard</h1><p> Follow the guided process to prepare your school's initial academic structure. </p></div></div><p role="status" id="adminPageStatus">Loading…</p><div id="adminWorkspace"></div></section></main></div></body></html>

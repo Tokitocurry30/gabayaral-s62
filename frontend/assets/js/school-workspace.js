@@ -16,9 +16,31 @@
         parent.append(node);
         return node;
     }
+    function summary(kind, values) {
+        const grid = el(main, "div");
+        grid.className = "sa-" + kind + "-summary";
+        for (const [label, count] of Object.entries(values)) {
+            const card = el(grid, "div");
+            card.className = grid.className + "-card";
+            el(card, "span", label);
+            el(card, "strong", count);
+        }
+    }
+    const surfaces = {
+        "school-profile": "sa-profile-card",
+        "school-setup": "sa-wizard-card",
+        "copy-subjects": "sa-copy-card",
+        "teacher-replacement": "sa-replacement-section",
+        "student-enrollments": "sa-enrollment-section",
+        "parent-codes": "sa-parent-code-section",
+        "student-codes": "sa-student-code-section",
+        "archives": "sa-archive-section",
+        "easy-access": "ea-card",
+        "deactivation-request": "sa-deactivation-card"
+    };
     function panel(title) {
         const box=el(main,"section");
-        box.className="sa-panel";
+        box.className = surfaces[page] || "sa-panel";
         const header = el(box, "div");
         header.className = "sa-panel-header";
         el(header, "h2", title);
@@ -77,6 +99,12 @@
         const studentName=id=>{const r=students.find(x=>x.membership_id===id);return r?username(r):"Membership "+id;};
         const placeName=r=>studentName(r.membership_id)+" · "+(lookup(c.sections,r.section_id)?.name||"Section "+r.section_id);
         const offerName=id=>lookup(c.offers,id)?c.offeringName(lookup(c.offers,id)):"Offering "+id;
+        summary("enrollment", {
+            Students: students.length,
+            "Active placements": places.filter(row => row.is_active).length,
+            "Active enrollments": enrolled.filter(row => row.is_active).length,
+            "Subject offerings": c.offers.length
+        });
         directory("Students",students,r=>username(r)+" · "+r.membership_status);
         const add=panel("Place student in a section");
         const student=select(add,"Student",students.filter(r=>r.membership_status==="ACTIVE"&&r.is_active),username,r=>r.membership_id);
@@ -106,6 +134,14 @@
     async function codes() {
         const student=page==="student-codes",type=student?"STUDENT":"PARENT";
         const [c,data]=await Promise.all([catalogue(),api(academic+"access-codes/")]);
+        const codesForPage = data.codes.filter(row => row.code_type === type);
+        const active = codesForPage.filter(row => row.is_active).length;
+        summary(student ? "student-code" : "parent-code", {
+            [student ? "Subject offerings" : "Sections"]: student ? c.offers.length : c.sections.length,
+            "Issued codes": codesForPage.length,
+            "Active codes": active,
+            "Inactive codes": codesForPage.length - active
+        });
         const box=panel("Generate access code");
         const target=select(box,student?"Subject offering":"Section",student?c.offers:c.sections,student?c.offeringName:c.sectionName);
         async function generate(work) {
@@ -118,7 +154,7 @@
         button(box,"Generate code",()=>generate(()=>post(academic+"access-codes/",{code_type:type,target_id:Number(target.value)})));
         const list=panel("Issued codes");
         const reason=input(list,"Reason for change");
-        for(const r of data.codes.filter(x=>x.code_type===type)){
+        for(const r of codesForPage){
             const row=el(list,"article");
             el(row,"p",[r.subject,r.section,r.status,r.expires_at].filter(Boolean).join(" · "));
             if(r.is_active){
@@ -148,6 +184,12 @@
     }
     async function assignments() {
         const [c,teachers,assignments]=await Promise.all([catalogue(),users("TEACHER"),records("teacher-assignments")]);
+        summary("replacement", {
+            Teachers: teachers.length,
+            "Current assignments": assignments.length,
+            "Subject offerings": c.offers.length,
+            Sections: c.sections.length
+        });
         const p=panel("Replace assigned teacher");
         const assignment=select(p,"Current assignment",assignments,r=>{
             const t=teachers.find(x=>x.membership_id===r.membership_id),o=lookup(c.offers,r.subject_offering_id);
@@ -159,8 +201,19 @@
     }
     async function setup() {
         const c=await catalogue(),p=panel("Academic setup");
-        for(const [label,path] of [["Grade levels","grade-levels"],["Sections","sections"],["Subjects","subject-library"],["Offerings","subject-offerings"]]){
-            const link=el(el(p,"p"),"a",label);link.href=path+".html";
+        const actions = el(p, "div");
+        actions.className = "sa-quick-actions";
+        for (const [label, path, icon] of [
+            ["Grade levels", "grade-levels", "layers"],
+            ["Sections", "sections", "grid"],
+            ["Subjects", "subject-library", "book"],
+            ["Offerings", "subject-offerings", "journal-check"]
+        ]) {
+            const link = el(actions, "a");
+            link.href = path + ".html";
+            link.className = "sa-quick-action";
+            el(link, "i").className = "bi bi-" + icon;
+            el(link, "span", label);
         }
         const change=panel("Edit an unused offering");
         const offer=select(change,"Offering",c.offers,c.offeringName);
@@ -185,8 +238,10 @@
             button(p,"Save school name",()=>saved(()=>api(admin+"profile/",{method:"PATCH",body:{name:name.value}}),"School profile saved."));
         } else if(page==="archives"){
             const groups=await Promise.all(resources.map(kind=>records(kind,"ARCHIVED")));
+            const resourceLabel = kind => kind.replaceAll("-", " ").replace(/^./, char => char.toUpperCase());
+            summary("archive", Object.fromEntries(resources.map((kind, i) => [resourceLabel(kind), groups[i].length])));
             resources.forEach((kind,i)=>{
-                const p=panel(kind);
+                const p=panel(resourceLabel(kind));
                 if(!groups[i].length){el(p,"p","No archived records.");return;}
                 const reason=input(p,"Restore reason");
                 for(const row of groups[i]){
@@ -212,7 +267,10 @@
     try{
         schoolId=(await api("/api/auth/me/")).active_school_id;
         if(!Number.isInteger(schoolId))throw Error("Select a school workspace.");
-        const prefs=await api("/api/accessibility/school-admin/preferences/");
+        const [prefs] = await Promise.all([
+            api("/api/accessibility/school-admin/preferences/"),
+            initializeSchoolTools(schoolId, status)
+        ]);
         document.documentElement.style.fontSize=prefs.preferences.text_size+"%";
         await render();status.textContent="";
     }catch(e){main.replaceChildren();status.textContent=e.message;}

@@ -8,6 +8,23 @@
     let schoolId;
     async function refresh() {
         const data = await GabayAPI.request(url, {schoolId});
+        const summary = document.getElementById("announcementSummary");
+        const shared = data.announcements.filter(item => item.include_guardians).length;
+        summary.replaceChildren();
+        for (const [label, count] of [
+            ["Published announcements", data.announcements.length],
+            ["Students only", data.announcements.length - shared],
+            ["Students and guardians", shared]
+        ]) {
+            const card = document.createElement("div");
+            card.className = "sa-announcement-summary-card";
+            const title = document.createElement("span");
+            title.textContent = label;
+            const value = document.createElement("strong");
+            value.textContent = count;
+            card.append(title, value);
+            summary.append(card);
+        }
         list.replaceChildren();
         if (!data.announcements.length) list.textContent = "No published school announcements.";
         for (const bulletin of data.announcements) {
@@ -41,7 +58,10 @@
         const me = await GabayAPI.request("/api/auth/me/");
         schoolId = me.active_school_id;
         if (!Number.isInteger(schoolId)) throw Error("Select a school workspace.");
-        const accessibility = await GabayAPI.request("/api/accessibility/school-admin/preferences/", {schoolId});
+        const [accessibility] = await Promise.all([
+            GabayAPI.request("/api/accessibility/school-admin/preferences/", {schoolId}),
+            initializeSchoolTools(schoolId, status)
+        ]);
         document.documentElement.style.fontSize = accessibility.preferences.text_size + "%";
         await refresh();
         publish.disabled = false;

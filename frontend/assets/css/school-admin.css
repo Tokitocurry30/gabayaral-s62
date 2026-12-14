@@ -5908,3 +5908,22 @@ html[data-ea-font="extra-large"] .app-shell {
 #adminWorkspace label { display: block; }
 #adminWorkspace .sa-panel { min-width: 0; overflow-wrap: anywhere; }
 #adminWorkspace button { margin: .25rem .25rem .25rem 0; }
+
+/* Keep the reference summary grids legible with long live labels. */
+#adminWorkspace > [class$="-summary"] > div,
+#announcementSummary > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+#adminWorkspace article {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+    padding: .75rem 0;
+    border-top: 1px solid var(--border);
+}
+#adminWorkspace article p { flex: 1 1 16rem; margin: 0; }
+@media (min-width: 992px) {
+    #announcementSummary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
